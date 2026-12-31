@@ -1,0 +1,28 @@
+Retaining 368 complete rows; verifying 135 missing streams. First: [368, 369, 370, 371, 372, 373, 374, 375]
+Exact contraction: eta = 5.0171681e-19; L = 123.69938; delta = 3.7272012e-31; kappa = 7.4219629e-13
+Exact dual bound: error <= 9.3377371e-11; every stress weight > 0.0003
+PASS: standalone 67-variable existence and strict core rigidity checks.
+Rational inverse: positive stress, sharp constant and isolation radius certified.
+Rational polar: 40 vertices; unique outer vertex (5,9,16); both chambers certified.
+Rational normal-cone bound: 9048.04355 < C_all < 9048.04356.
+Boundary: 32 minimum corrected margin: 0.00429242998321424
+Mesh: 28 single-occupancy polygons cover the truncated disk.
+Rational projection: all constants and all 92 frames agree.
+PASS: standard-library geometric inputs. Global subdivision is separate.
+  Verified 370/503 parts; 197.3 seconds since resumption
+  Verified 380/503 parts; 509.8 seconds since resumption
+  Verified 390/503 parts; 967.8 seconds since resumption
+  Verified 400/503 parts; 1273.6 seconds since resumption
+  Verified 410/503 parts; 1673.4 seconds since resumption
+  Verified 420/503 parts; 1984.7 seconds since resumption
+  Verified 430/503 parts; 2270.1 seconds since resumption
+  Verified 440/503 parts; 2559.7 seconds since resumption
+  Verified 450/503 parts; 2862.6 seconds since resumption
+  Verified 460/503 parts; 3117.2 seconds since resumption
+  Verified 470/503 parts; 3401.6 seconds since resumption
+  Verified 480/503 parts; 3677.4 seconds since resumption
+  Verified 490/503 parts; 3967.7 seconds since resumption
+  Verified 500/503 parts; 4210.0 seconds since resumption
+  Verified 503/503 parts; 4296.9 seconds since resumption
+Time on resumed streams only: 4296.9 seconds.
+PASS: integer-only replay of all 1184040 placements.

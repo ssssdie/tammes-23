@@ -1,0 +1,13 @@
+* text=auto
+*.py text eol=lf
+*.rs text eol=lf
+*.cpp text eol=lf
+*.lean text eol=lf
+*.tex text eol=lf
+*.md text eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.pdf binary
+# Preserve the exact exported data and run records across checkouts.
+*.csv -text
+certificate/data/* -text

@@ -1,0 +1,977 @@
+% This manuscript uses the exact equal-ball packing and stability theorem.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx}
+\usepackage[letterpaper,textwidth=6.14in,textheight=8.98in,centering]{geometry}
+\usepackage{color}
+\definecolor{link}{rgb}{0.02,0.30,0.36}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+ pdfauthor={},pdftitle={Which ball goes where? Prescribed radii and volume around a sphere}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.35em}
+\setlist{nosep,leftmargin=1.8em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\cc}{\mathbin{\cdot}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\inv}{^{-1}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\cU}{\mathsf U}
+\newcommand{\cV}{\mathsf V}
+\newcommand{\cC}{\mathsf C}
+\newcommand{\rs}{r_*}
+\newcommand{\ssx}{s_*}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\edge}[2]{\{#1,#2\}}
+\newcommand{\gap}{\varepsilon_0}
+\newcommand{\slot}{\mathcal O}
+\newcommand{\T}{\mathcal T}
+\DeclareMathOperator{\diag}{diag}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Which ball goes where?\\[.14em]
+  Prescribed radii and volume around a sphere\par}
+\end{center}
+\begin{abstract}
+Consider 23 balls tangent to a central unit ball. Given their
+relative radii, maximize their common scale. For all sufficiently
+small departures from equality, one ordering of the radii among
+the 23 sites works for every profile. There is exactly one optimal
+core, computed by solving two systems of equations; the largest
+ball moves in a triangle. The linearizations disagree on the ranking
+of two sites. A reflection identity resolves the choice even for
+arbitrarily small gaps between consecutive radii.
+
+With a small positive bound on the log radius ratio, the volume maximizer
+has ten large balls and thirteen small ones. With a lower bound on
+every radius instead, the optimal tradeoff between largest radius
+and total volume consists of two strictly convex arcs. Positive
+linear combinations of the two volume objectives miss every interior
+point of either arc. We give explicit neighborhoods for both results.
+The global input is the companion computer-assisted proof of the
+23-point Tammes problem.
+\end{abstract}
+
+\begin{center}\small
+\textbf{Keywords:} unequal spheres, Tammes problem, packing, equilibrium stress, Pareto frontier\\
+\textbf{Mathematics Subject Classification (2020):} 52C17, 52C25, 90C29
+\end{center}
+
+\section{Two ways of allowing different sizes}
+
+A ball of radius $r>0$ touching the central unit ball has center
+$(1+r)y$ with $y\in\sph$. Put
+\[
+ s(r)=\frac{r}{1+r},\qquad r(s)=\frac{s}{1-s}.
+\]
+For two such balls with $s_i=s(r_i)$, disjoint interiors are equivalent to
+\begin{equation}\label{eq:basic}
+                 y_i\cc y_j+2s_i s_j\le1 .
+\end{equation}
+This follows by squaring the required center distance $r_i+r_j$;
+see also \cite[Eq.~(1)]{DKO}. These are not the inequalities
+for caps of angular radii $\arcsin s_i$: a product, not a sum of
+angles, occurs in \eqref{eq:basic}. Contacts below mean contacts
+between outer balls.
+
+For equal balls the maximal radius is
+\[
+ \rs=0.59301280828395698476\ldots,\quad
+ \ssx=s(\rs),\quad c=1-2\ssx^2=0.72284698486839966689\ldots .
+\]
+We use the solution and quantitative stability in \cite{T23}.
+Up to orthogonal transformations and permutations an optimum is
+a rigid core $X=(x_0,\ldots,x_{21})$ with the 43 edges $E$ in
+Figure~\ref{fig:slots}, plus one site in a closed curvilinear
+triangle. Label this last site 22. The labels of the core are
+intrinsic because its graph is asymmetric. A \emph{slot} refers
+to one of these positions, continued to nearby packings using the
+assignment in Section~\ref{sec:input}. Congruence here permits
+orthogonal transformations and permutations preserving radii.
+
+\begin{theorem}[Universal assignment]\label{th:sort}
+Let $a_1\ge\cdots\ge a_{23}>0$ be prescribed ratios with
+$\log(a_1/a_{23})\le\gap=9\cdot10^{-11}$. Among all packings with
+radii $\lambda a_i$ maximize $\lambda$. In every maximizer the
+radii in decreasing order occupy these slots (ties are interchangeable):
+\begin{equation}\label{eq:order}
+ \slot=(22,19,15,12,0,2,21,6,20,4,8,13,5,17,11,7,3,16,14,18,9,1,10).
+\end{equation}
+The core is unique. Its contacts are $E$ or $E$ minus one of
+\[
+                      f=\edge{2}{10},\qquad g=\edge{0}{4}.
+\]
+The scale is the smaller of the two analytic scales obtained
+by omitting $f$ or $g$, respectively, and imposing all remaining
+core contacts. Equality of scales gives all 43 contacts.
+The largest ball can be placed anywhere in a closed curvilinear
+triangle, with the same three supporting slots $5,9,16$ as in
+the equal problem.
+\end{theorem}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/slots.pdf}
+\caption{\small Left: the 22-site reference graph; the free slot
+is shown separately. The two dashed edges are $f,g$. Filled slots
+receive the ten larger balls in Theorem~\ref{th:ten}.
+Right: the scale sensitivities when $f$ is omitted (open circles)
+and when $g$ is omitted (dots), in the order \eqref{eq:order}.
+Only slots 0 and 2 exchange order.}
+\label{fig:slots}
+\end{figure}
+
+There is much more room at the top of this list. If the largest
+ratio is first made equal to the second, it can then be increased
+by a factor of at least $1.0001142$ without changing the optimal
+scale or the optimal core (Proposition~\ref{prop:plateau}).
+If the other 22 balls have radius $\rs$, the last can grow to
+$0.59308059605910789\ldots$. It is then immobile.
+
+\begin{theorem}[A bound on the spread]\label{th:ten}
+Fix $0<L\le\gap$. Among all packings with
+$\max r_i/\min r_i\le e^L$, the same profile maximizes every
+power mean of order $-10^8\le p\le10^8$, including the geometric
+mean at zero. There are ten larger balls and thirteen smaller ones
+with ratio $e^L$, assigned as in \eqref{eq:order}; only $g$ is
+missing from the core. In particular total radius, surface area and
+volume select the same design. Conversely, among profiles scaled
+to their respective optima, the equal profile uniquely
+\emph{minimizes} all these means.
+\end{theorem}
+
+Our other constraint is a floor $r_i\ge m$ with no upper bound on
+the ratio. Write $R=\max r_i$ and $T_p=\sum_i r_i^p$. A pair
+$(R^p,T_p)$ is \emph{efficient} if neither coordinate can be
+increased without decreasing the other.
+
+\begin{theorem}[A bound on the smallest ball]\label{th:floor}
+Put $c_+=0.7228469849$ and
+\[
+ m_+=r\!\left(\sqrt{(1-c_+)/2}\right)
+       =0.59301280823010206308\ldots .
+\]
+For every $m_+\le m<\rs$ and $1\le p\le3$ the same packings form
+the entire efficient set. Each pair of efficient values is realized
+by a unique packing. The largest ball occupies slot 22 and touches
+$5,9,16$. The following list traces the frontier from the largest
+possible $R$ to the largest possible $T_p$:
+\begin{enumerate}[label=\textup{\Roman*.}]
+ \item At $\cU$ all 22 core radii are $m$. Increase the radius in
+ slot 15 alone until $\cC$. The two core edges $\edge{0}{5}$
+ and $\edge{2}{3}$ are missing and all other core edges are tight.
+ At $\cC$ both missing contacts are made.
+ \item From $\cC$ to $\cV$ decrease radius 15 to $m$ and increase
+ radius 19, keeping all 43 core contacts. The other 20 core radii
+ are $m$ throughout.
+\end{enumerate}
+Both arcs are analytic. As a function of $R^p$ the optimal $T_p$
+is strictly decreasing and strictly convex on each arc, with
+respective slopes in $(-1.92,-1.89)$ and $(-0.04,-0.02)$.
+Only $\cU,\cC,\cV$ maximize positive linear combinations of $R^p$
+and $T_p$, and each does so for a nonempty open interval of weight
+ratios. At $m=\rs$ the frontier reduces to a single point.
+\end{theorem}
+
+The small intervals in these statements ensure that the equal-ball
+global localization applies to \emph{all} competitors. No contact
+assumption on an unknown optimum is needed. The two constraints
+are different even in the limit. Under the spread bound the
+optimal radii coalesce. Under the floor constraint the largest
+ball retains a strictly positive size advantage.
+
+\paragraph{Related problems.}
+Kusner, Kusner, Lagarias and Shlosman \cite{KKLS} study the
+configuration spaces of equal balls touching a given ball.
+For unequal balls, Kuperberg and Schramm \cite{KS} and Dostert,
+Kolpakov and de Oliveira Filho \cite{DKO} study bounds on the
+average kissing number. The local geometry in \eqref{eq:basic}
+occurs there as well. Our objective is different: we fix the
+number of neighbors of one ball and optimize their sizes, including
+their assignment to the sites. The method uses two positive
+equilibrium stresses, followed by a comparison of finite differences,
+rather than just derivatives of the optimized values at equality.
+
+\subsection*{Methodology}
+This unsigned manuscript depends on the equal-ball proof and
+the global computation in \cite{T23}. OpenAI Codex (session model
+\texttt{gpt-6.3-astra}) formulated and investigated the questions,
+searched the literature, derived the proofs, wrote and ran the
+additional interval checks, and produced the figures and text.
+The additional checks use small matrices over real balls and are
+specified in Section~\ref{sec:check}. They do not repeat the global
+computation. The additional arguments are not part of the Lean
+development in \cite{T23}.
+
+\section{The common geometric neighborhood}\label{sec:input}
+
+We record the inputs from \cite[Theorems 1.1, 1.4 and
+Sections 6, 7, 10]{T23}. For any 23 directions with largest inner
+product at most $c_+$ there is a canonical assignment, unique up to
+the overall frame, of 22 to the core and one to the last slot.
+Use a nearest frame of the core, with reflection allowed. Then
+\begin{equation}\label{eq:slice}
+ \begin{gathered}
+ Z_i(v)=x_i\sqrt{1-|v_i|^2}+v_i,\qquad
+ W=\left\{v:v_i\perp x_i,\ \sum_{i=0}^{21}x_i\times v_i=0\right\},\\
+ v\in W,\qquad \norm v\le3\cdot10^{-7},\quad
+                  \norm{Z(v)-X}<3.1\cdot10^{-7}.
+ \end{gathered}
+\end{equation}
+Here the norm is Euclidean on the whole tuple, and $\dim W=41$.
+The same bounds on $Z(v)-X$ hold on the entire indicated slice
+ball. For every pair $e=ij$ write $g_e(v)=Z_i(v)\cc Z_j(v)$,
+$A_e=Dg_e(0)$. Then
+\begin{equation}\label{eq:d}
+ A_e w=x_i\cc w_j+x_j\cc w_i,\quad
+ \norm{Dg_e}<1.5,\quad \norm{Dg_e-A_e}<2\cdot10^{-6}.
+\end{equation}
+Indeed the differential of each $Z_i$ differs from inclusion by
+less than $3.1\cdot10^{-7}$. At $X$ every core nonedge has
+slack greater than $0.000518$. For the floor problem,
+\eqref{eq:basic} immediately gives the required cap $c_+$.
+
+\subsection{Clearance for an aligned core}
+
+Let $S=\{5,9,16\}$ in this order. Write $U(v)$ for the matrix
+whose rows are $Z_i(v)$ for $i\in S$. With $p$ now denoting a
+direction rather than a power, define
+\[
+ q(v)=U(v)\inv\one,\qquad h(v)=1/|q(v)|,\qquad
+ p(v)=h(v)q(v),\qquad
+ \gamma(v)=U(v)^{-\mathsf T}h(v)p(v).
+\]
+Omit arguments at $v=0$. We have
+\begin{equation}\label{eq:p}
+ \begin{gathered}
+ h=0.72282709787331787196\ldots,\quad
+ \norm{U\inv}_2<2.34,\quad \gamma_i>0.137,\quad
+ \sum_{i\in S}\gamma_i(v)=1,\\
+ x_j\cc p<h-0.001\quad (j\notin S,\ j<22),\\
+ y\in\sph,\quad \max_{i<22} x_i\cc y\le c+10^{-6}
+              \quad\Longrightarrow\quad |y-p|<1/4000 .
+ \end{gathered}
+\end{equation}
+The last assertion is the enlarged chamber bound of \cite{T23}.
+The sum identity follows by taking the dot product of
+$\sum\gamma_i(v)Z_i(v)=h(v)p(v)$ with $p(v)$.
+
+\begin{lemma}\label{lem:p}
+Throughout the slice, $p(v)$ uniquely minimizes
+$\max_{i<22} Z_i(v)\cc y$ on $\sph$, with value $h(v)$. Moreover
+\begin{equation}\label{eq:h}
+ \begin{gathered}
+ |p(v)-p|<1.6\cdot10^{-6},\qquad |h(v)-h|<3.1\cdot10^{-7},\\
+ Fw:=Dh(0)w=\sum_{i\in S}\gamma_i p\cc w_i,\qquad
+ \norm{Dh(v)-F}<10^{-5}.
+ \end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:slice}, $\norm{U(v)\inv}_2<2.35$ and
+$|h q(v)-p|<2.35(3.1\cdot10^{-7})$. Normalizing gives the
+direction bound, initially with $|h(v)-h|<6\cdot10^{-7}$.
+The non-supports are strictly slack. Subtracting the two
+equations for $\gamma$ gives
+\[
+ \norm{\gamma(v)-\gamma}
+ \le2.35\big(|h(v)-h|+h|p(v)-p|+3.1\cdot10^{-7}\norm\gamma\big)
+ <5\cdot10^{-6}.
+\]
+Here $\norm\gamma<0.7$, checked directly. In particular
+$\gamma_i(v)>0.13$.
+
+If all products at $y$ are at most $h(v)$ then $|y-p|<1/4000$
+by \eqref{eq:p}. For $b_i=h(v)-Z_i(v)\cc y\ge0$ on $S$,
+\[
+ |p(v)-y|\le2.35\norm b\le
+     \frac{2.35}{0.13}\gamma(v)\cc b
+     =\frac{2.35 h(v)}{0.26}|p(v)-y|^2.
+\]
+Thus $y=p(v)$. The minimum changes by at most the maximum
+displacement of a core site, giving the sharper height bound.
+Differentiating $Z_i(v)\cc p(v)=h(v)$ and summing with weights
+$\gamma_i(v)$ cancels the derivative of the unit vector $p(v)$.
+The bounds above and the differential estimate for $Z_i$ give
+\eqref{eq:h}.
+\end{proof}
+
+\subsection{An identity that supplies one missing equation}
+
+The two fans with hub and rim
+\[
+                (0;6,4,7,5,12),\qquad(2;6,1,10,3,12)
+\]
+use the five spokes and the four consecutive rim edges each. The
+angle about a hub between two spokes of cosines $a,b$, with rim
+product $d$, is
+\[
+             \arccos\frac{d-ab}{\sqrt{(1-a^2)(1-b^2)}}.
+\]
+The four angles and the closing angle with rim product $g_{6,12}$
+sum to $2\pi$ on each fan. As in \cite[Section 10]{T23}, all
+turns keep their signs throughout the slice. Thus if the two
+lists of prescribed fan products are identical in matching order,
+attaining 17 of them forces the last. Indeed the closing product
+is common; subtract the two sums. Each rim partial derivative is
+negative, and every spoke partial derivative is positive since
+$b-ad>0$ and $a-bd>0$ in the ranges here. The same signs hold
+on the segment from the actual to the prescribed product.
+This applies in particular to corresponding equal radii on the
+two fans, even if the radii elsewhere are unrelated.
+
+\subsection{A finite-difference convention}
+
+All comparisons below use row maps on Euclidean spaces, not
+entrywise assumptions about nonlinear multipliers. If $B$ is
+invertible, write $T=B\inv$ and
+$N=\sum_e\norm{T\mathbf e_e}$ with $\mathbf e_e$ a standard
+basis vector. Suppose $\widehat B$ differs by at most $\eta$ in
+the norm of each row, and $N\eta<1$. Then
+\begin{equation}\label{eq:pert}
+ \norm{\widehat B\inv d}\le\frac{\norm{Td}}{1-N\eta},\qquad
+ |(\widehat L\widehat B\inv-LT)d|
+ \le\frac{\norm{\widehat L-L}+\eta\norm{LT}_1}{1-N\eta}\norm{Td}.
+\end{equation}
+Apply the geometric series to $I+T(\widehat B-B)$ and use
+$\widehat L\widehat B\inv-LT=
+(\widehat L-L-LT(\widehat B-B))\widehat B\inv$.
+In applications $\widehat B,\widehat L$ may be derivatives averaged
+on a segment. Thus an inequality obtained from them compares the
+actual endpoints, including arbitrarily small differences.
+
+For a map $G$ with these differential bounds the iteration
+$z\mapsto z-T(G(z)-d)$ has Lipschitz constant at most $N\eta$.
+It has a unique fixed point in a centered closed ball of radius
+$b$ if $\norm{T(d-G(0))}\le(1-N\eta)b$. The solution is analytic
+in analytic parameters wherever the derivative is invertible.
+
+\section{The order is the same for every profile}\label{sec:sorting}
+
+Write the radii assigned to the slots as
+\[
+    r_i=\rs e^{\ell+z_i},\qquad 0\le z_i\le\gap .
+\]
+For the given list use the numbers $\log(a_j/a_{23})$ in some
+order. Maximizing $\ell$ is equivalent to maximizing the physical
+multiplier $\lambda=\rs e^\ell/a_{23}$. At $\ell=-\gap$ every
+ball fits in the equal packing, whereas $\ell>0$ is impossible by
+the equal-ball theorem and \eqref{eq:basic}. Therefore it suffices
+to consider $-\gap\le\ell\le0$. In this range
+\begin{equation}\label{eq:window}
+               |1-2s_i s_j-c|<3.15\cdot10^{-11}<c_+-c
+\end{equation}
+by monotonicity and evaluation at the two endpoints.
+Every competitor is covered by \eqref{eq:slice} with some assignment.
+
+\subsection{Two systems suffice for a fixed assignment}
+
+Set $\alpha=1-c$, $d=2\alpha/(1+\rs)$ and $\tau=d\ell$.
+For $j=f,g$ let $B_j$ be the following map on $W\times\RR$:
+\[
+ B_j(v,\tau)=(A_e v+\tau)_{e\in E\setminus\{j\}} .
+\]
+This is the derivative at zero, for $z=0$, of the 42 residuals
+\[
+ G_{ik}=g_{ik}(v)+2s(\rs e^{\tau/d+z_i})s(\rs e^{\tau/d+z_k})-1.
+\]
+For both systems $T_j=B_j\inv$ exists, the column lengths are
+less than 8 and their sum is less than 183. The last row $w^j$
+is strictly positive on the retained edges, with
+\[
+             w^j_e>0.00037,\qquad \sum w^j_e=1 .
+\]
+The sum follows from $B_j(0,1)=\one$. Extend by zero at $j$.
+Define the two vectors of marginal costs
+\begin{equation}\label{eq:price}
+             P_i^j=\tfrac12\sum_{e\ni i}w^j_e,\qquad P_{22}^j=0 .
+\end{equation}
+
+Use the cylinder $\norm v\le3\cdot10^{-7}$, $|\tau|\le10^{-8}$.
+The last entry of each derivative row differs from 1 by less
+than $10^{-7}$. In fact either endpoint derivative of $2s_i s_k$
+with respect to its log radius is $2s_i s_k(1-s_i)$ or the
+analogous expression with $k$. At zero it is $d/2$; each partial
+of its logarithm has absolute value at most one. Use $d>0.347$
+and $2(10^{-8}/d+\gap)<6\cdot10^{-8}$. Thus \eqref{eq:pert}
+applies with $\eta=3\cdot10^{-6}$. On the ball of radius $10^{-8}$
+the fixed point test holds since
+\[
+          183(3.15\cdot10^{-11})/(1-183\eta)<6\cdot10^{-9}.
+\]
+Let $(v_j,\tau_j)$ be this unique solution and $\ell_j=\tau_j/d$.
+The last row of the inverse of \emph{any} averaged derivative in
+the cylinder differs entrywise from $w^j$ by less than
+$8\eta/(1-183\eta)<0.000025$. It is strictly positive. By implicit
+differentiation the scale functions satisfy
+\begin{equation}\label{eq:orderdefect}
+             |\partial_{z_i}\ell_j+P_i^j|<0.00007 .
+\end{equation}
+Indeed each site has at most five incident edges; use the endpoint
+derivative bound above. Each function is strictly decreasing in
+each core variable and independent of $z_{22}$. Comparing with the
+two constant profiles gives $-\gap\le\ell_j\le0$.
+
+Any feasible point satisfies $\tau\le\tau_j$, with equality only
+at the solution of that system: apply the positive last row of
+the averaged inverse to the change from zero residuals to
+nonpositive ones. Conversely, compare the two solutions in the
+$g$-omitted system. The only residual that can differ is $f$,
+so $\tau_f-\tau_g$ has the sign of $G_f(v_f,\tau_f)$, including
+zero. Likewise $\tau_g-\tau_f$ has the sign of the other missing
+residual. Hence the solution at the smaller scale is feasible,
+and the solutions coincide at equality. All nonedges are strictly
+slack and the last ball fits at $p$, by \eqref{eq:p} and
+\eqref{eq:window}. This proves for each assignment the formula
+\begin{equation}\label{eq:min}
+                   \ell(z)=\min(\ell_f(z),\ell_g(z))
+\end{equation}
+and uniqueness of the core.
+
+\subsection{Resolving the only disputed pair}
+
+For $i$ preceding $k$ in \eqref{eq:order}, the differences
+$P_k^j-P_i^j$ exceed $0.00048$ on both lists, with one exception:
+$P_0^f>P_2^f$.
+That is, the smaller price receives the larger radius, with just one
+disagreement. By \eqref{eq:orderdefect}, interchanging two
+strictly misordered values on a pair where the orders agree
+increases \emph{both} scales, by integrating along the exchange
+segment. Thus only slots 0 and 2 remain in question.
+
+Let $B$ denote the sorted assignment in \eqref{eq:order} and $A$
+the one interchanging its fifth and sixth entries. For a strict
+gap between them $\ell_g(A)<\ell_g(B)$. We need a comparison
+across the two systems as well. Set
+\[
+                        D=\ell_g(A)-\ell_f(B).
+\]
+As a function of the common ordered list, its partial derivative
+at the fifth entry is less than $-0.0014$, since
+$P_2^g-P_0^f>0.00162$. At the three entries assigned to $4,5,7$
+the partials are less than $-0.001$, since
+$P_i^g-P_i^f>0.00114$. These strict estimates hold on the whole
+cube by \eqref{eq:orderdefect}, without maintaining the sort.
+
+Lower the fifth entry to the sixth and the entries at $4,5,7$
+to those at $1,3,10$, respectively. These are all decreases or
+equalities by \eqref{eq:order}. The modified assignments now
+coincide and corresponding fan radii are equal. The missing
+equation follows from the fan identity, hence $D=0$ there.
+Consequently $D<0$ before these changes if the fifth and sixth
+entries differed. Then $\ell_g(A)$ is strictly smaller than
+\emph{both} scales for $B$. This proves the order and uniqueness
+statements of Theorem~\ref{th:sort}. The last-site assertion is
+proved in Section~\ref{sec:plateau}.
+
+\subsection{The best and worst profiles}
+
+\begin{proof}[Proof of Theorem~\ref{th:ten}]
+On the ordered cube write the logarithm of the optimized power
+mean, minus $\log\rs$, as
+\[
+ \min_{j=f,g}\left(\ell_j(z)+
+            \frac1p\log\left(\frac1{23}\sum_i e^{p z_i}\right)\right).
+\]
+For $p=0$ replace the second term by the arithmetic mean of the
+$z_i$. Its partial derivatives are between $e^{-0.009}/23$ and
+$e^{0.009}/23$. Both price lists are below $0.039$ on the first
+ten slots and above $0.046$ on the last thirteen. Thus both
+expressions strictly increase with any of the first ten variables
+and strictly decrease with any of the others, even with the error
+in \eqref{eq:orderdefect}. The unique maximizing ordered vector
+on $[0,L]^{23}$ is therefore $(L^{10},0^{13})$, with superscripts
+denoting repetition. Conversely every nonconstant ordered vector
+gives strictly more than the common value at a constant vector:
+start with a constant between its tenth and eleventh entries.
+At the maximizing vector the hubs agree and at least one of the
+three rim comparisons in the proof for $D$ is strict. Thus
+$\ell_g<\ell_f$ and precisely $g$ is missing.
+\end{proof}
+
+At $L=0$ the right derivative of the optimized log mean is
+$10/23-\sum_{i\text{ in first ten}}P_i^g=0.26723564536002\ldots$.
+For $L=\gap$ the two radii are $0.59301280832838596294\ldots$ and
+$0.59301280827501481020\ldots$; relative to equality, total volume
+increases by $7.21536242964\ldots\times10^{-11}$.
+
+\section{How far can the largest ball grow?}\label{sec:plateau}
+
+\begin{proposition}\label{prop:plateau}
+Assume only $\log(a_2/a_{23})\le\gap$. First set $a_1=a_2$ and
+compute the optimal core, radii and scale as above. Keep these
+fixed and increase $a_1$. There is an exact cutoff $b_*$ in
+the sine coordinate $b=s(\lambda a_1)$: it is the root near
+$b_0=(1-h)/(2\ssx)$ of
+\begin{equation}\label{eq:last}
+ \left|U(v)\inv(\one-2b\,s_S)\right|=1,\qquad
+                    s_S=(s_5,s_9,s_{16})\trans .
+\end{equation}
+The optimal scale stays fixed through this cutoff, and
+$r(b_*)/(\lambda a_2)>1.0001142$. Below it the allowed last-site
+set is a closed curvilinear triangle; at it only one position is
+possible. Above it the optimal scale is strictly smaller. For the
+equal core the final radius is
+\[
+              R_0=r(b_0)=0.59308059605910789072\ldots
+                   =1.00011431081117\ldots\,\rs .
+\]
+\end{proposition}
+\begin{proof}
+Write $P_b=U(v)\inv(\one-2b\,s_S)$. Here
+$\norm{Z(v)-X}<6.1\cdot10^{-9}$ and
+$|s_i-\ssx|\le\gap/4$ by the derivative of $s$ with respect to
+log radius. Consider
+$s(\rs e^{-\gap})\le b\le b_0+1.5\cdot10^{-8}$. Then
+\[
+ |P_{b_0}-p|\le2.35(6.1\cdot10^{-9}+2b_0\sqrt3\,\gap/4)
+               <1.45\cdot10^{-8},\qquad
+ |P_b-p|<3\cdot10^{-5}.
+\]
+For the latter bound use $P'_b=-2\ssx q(v)+e$ with
+$|e|<2\cdot10^{-10}$ and $|q(v)|=1/h(v)$. Thus
+$-\dd |P_b|/\dd b>1.02$ throughout. This proves existence and
+uniqueness of the specified root with $|b_*-b_0|<1.5\cdot10^{-8}$.
+The ratio follows by substitution with $\lambda a_2\le\rs e^\gap$.
+
+For any feasible $y$, the last inequality in \eqref{eq:p} applies,
+since even the lowest allowed $b$ gives products at most
+$c+3.15\cdot10^{-11}$ against the current core. Write the three
+nonnegative slacks as $t\beta$ with $\beta_i\ge0$,
+$\sum\beta_i=1$. Then
+\[
+            y=P_b-t U(v)\inv\beta,\qquad 0\le t<0.001
+\]
+by adding the three slack bounds using $|y-p|<1/4000$.
+For any $\beta$ the squared norm on this segment has derivative
+less than $-0.36$ throughout $[0,0.001]$. Indeed
+$p\cc U\inv\mathbf e_i=\gamma_i/h>0.137/h$; the shift in the dot
+product is at most
+$2.35(3\cdot10^{-5}+0.001\cdot2.35)+
+ 2.35^2(6.1\cdot10^{-9})$.
+At the left endpoint the squared norm is less than $1.000061$.
+If $|P_b|>1$, the unique crossing therefore has $0<t<0.0002$
+and is within $0.0005$ of $p$. All non-supports are strictly
+slack by \eqref{eq:p}. This gives a homeomorphism from the closed
+simplex of $\beta$ to the allowed region, with a zero coordinate
+exactly at its corresponding contact. At equality only $P_b$
+remains; for larger $b$ monotonicity excludes any position.
+
+No different assignment can increase the scale: shrink the
+largest ball back to the second size. At the old optimum it must
+have occupied the last slot if strictly enlarged, since every core
+slot has a contact after shrinking. The same argument excludes
+attainment of the old scale beyond the cutoff. The optimum is
+attained by compactness: the smallest radius cannot exceed $\rs$,
+and the inequalities are closed on every positive bounded scale
+interval. This proves the proposition and completes
+Theorem~\ref{th:sort}.
+\end{proof}
+
+\section{A minimum radius and the two efficient arcs}\label{sec:floor}
+
+We now remove the ratio bound. Fix $m\in[m_+,\rs)$, set
+$l=s(m)$ and write
+\[
+ t=1-2l^2-c\in(0,3.17\cdot10^{-11}),\qquad
+ u_i=2l(s_i-l)\ge0\quad(0\le i<22).
+\]
+For a core edge $e=ij$, \eqref{eq:basic} becomes
+\begin{equation}\label{eq:positive}
+      g_e(v)-c+u_i+u_j+\frac{u_i u_j}{2l^2}\le t .
+\end{equation}
+Every core slot has an incident edge, so $u_i<5\cdot10^{-7}$ by
+\eqref{eq:d}. Dropping the product term is a relaxation. Similarly
+the last radius is bounded above by
+\begin{equation}\label{eq:R}
+               \widehat R(v)=r\!\left(\frac{1-h(v)}{2l}\right),
+\end{equation}
+since each core ball is at least the floor. For any feasible core
+\[
+    0.59301<m\le r_i<0.59302<0.59307<\widehat R(v)<0.59309 .
+\]
+Here and below the upper bound $\widehat R$ need not be achievable
+at an arbitrary competing core. It bounds \emph{every} radius
+including $R$. In our constructions only slots 15 and 19 in the
+core can be enlarged. These are nonadjacent and outside $S$.
+Both relaxations then attain equality where required: the products
+$u_i u_j$ vanish on $E$ and the last ball fits at $p(v)$ with
+radius $\widehat R(v)$. Indeed $s_i-l<7\cdot10^{-7}$, so the
+nonedge margins of Section~\ref{sec:input} and the slack at the
+non-supports in \eqref{eq:p} suffice.
+
+\subsection{Constructing the arcs}
+
+For any list of edges let $m_i$ denote its column of incidences
+with slot $i$, with entries zero or one. Use
+\[
+ I=E\setminus\{\edge{0}{5},\edge{2}{3}\},\qquad
+ J=E\setminus\{f\}.
+\]
+We need two more square inverses
+\[
+ T_1=A_I^{-1},\qquad
+ T_2=[A_J\ \ m_{19}]^{-1}.
+\]
+Their domains of output are $W$ and $W\times\RR$, respectively.
+The last coordinate for $T_2$ is $u_{19}$. The sums $N$ of column
+lengths are less than 447 and 6000. The numerical bounds used in
+this section are verified as in Section~\ref{sec:check}.
+
+For the first arc set $u_{15}=x$, $u_i=0$ otherwise. For the
+second keep $u_{15}=x$, allowing also $u_{19}$. In both cases
+solve the respective equations
+\begin{align}
+            g_I(v)-c\one &=t\one-xm_{15},\label{eq:I}\\
+            g_J(v)-c\one+u_{19}m_{19}&=t\one-xm_{15}.\label{eq:J}
+\end{align}
+For $0\le x\le80t$ the two solutions exist and are analytic in
+$(t,x)$ up to the endpoints. In fact the linear proposals have
+norms at most $927t$ and $6000t$:
+$\norm{T_1m_{15}}<6$, $\norm{T_2(\one-80m_{15})}<832$, and
+one can bound the linear function on the interval by its endpoint
+norms. By \eqref{eq:d} and the fixed point test with
+$\eta=2\cdot10^{-6}$ the solutions have norms at most $928t$ and
+$6073t$, both within the slice. For the moment ignore signs of
+the unknown increments.
+
+For either omitted edge $e\notin I$ of the core, the first system
+has
+\[
+          -54<A_eT_1\one<-53,\qquad
+              0.76<-A_eT_1m_{15}<0.77 .
+\]
+Thus at $x=0$ its product is strictly below $c+t$, and by $x=80t$
+it is strictly above. To check the errors, replace the derivatives
+in the two displayed tests by actual or segment-averaged derivatives.
+The change in a product $A_e T_1 d$ is at most
+\[
+ \frac{\eta(1+1.5\cdot447)}{1-447\eta}\norm{T_1d}.
+\]
+This is less than $0.61$ for $d=\one$ and $0.009$ for $d=m_{15}$.
+Consequently the crossing is unique and transverse. Both edges
+cross together by the fan identity, since slot 15 is outside the
+fans. Call the crossing $x_C$. This constructs the first arc
+$\cU\to\cC$.
+
+The endpoint is also the solution of \eqref{eq:J} with $x=x_C$
+and $u_{19}=0$. Throughout the second system the omitted contact
+$f$ follows by the same fan identity. For $b=T_2m_{15}$,
+\[
+          \norm b<85,\qquad 5.04<b_{19}<5.05,\qquad
+                         3.93<F b_v<3.94 ,
+\]
+where $b_v,b_{19}$ denote its two blocks. The derivative of the
+solution with respect to $x$ differs from $-b$ by less than
+$6000\eta\cdot85/(1-6000\eta)<1.04$. Thus $u_{19}$ strictly
+increases as $x$ decreases from $x_C$ to zero. This constructs
+$\cC\to\cV$. All assertions about contacts follow from
+\eqref{eq:positive} and the strict margins just noted.
+
+The height $h(v)$ increases strictly along this entire traversal.
+On the first arc its derivative with respect to $x$ at the
+reference data is $-FT_1m_{15}\in(0.344,0.345)$. The error is
+less than $0.006$ by \eqref{eq:h} and \eqref{eq:pert} with
+$\norm{FT_1}_1<24$ as verified below. On the second arc the
+reference derivative is $-F b_v<-3.93$ and its error is below
+$1.05$. In particular $R=\widehat R(v)$ is strictly decreasing
+and gives a regular parameter on each arc.
+
+\subsection{A comparison with every feasible packing}
+
+Use hats for derivatives averaged from a proposed optimizer
+to a competitor on the slice ball, and $\Delta$ for competitor
+minus proposal. Let $\widehat F$ be the averaged derivative of $h$
+and $\widehat T_j$ the inverse with the averaged derivative of
+$g$ in place of $A$. These averages are used only in this proof,
+not in computing the arcs. Write $\phi(s)=r(s)^p$, $1\le p\le3$.
+Using \eqref{eq:R} for the competitor and equality for the
+proposal gives
+\begin{equation}\label{eq:comparison}
+ \Delta T_p\ \le\ \frac{\bar a}{2l}
+       \left(-\widehat F\Delta v+\sum_{i<22}\mu_i\Delta u_i\right),
+ \qquad 0.999\le\mu_i\le1 .
+\end{equation}
+Here $\bar a>0$ is the mean of $\phi'$ between the two
+\emph{upper-bound} sine values for the last site; $\mu_i$ is the
+corresponding mean for the core site divided by $\bar a$. The
+bounds follow from $\phi'(s)=p\,r(s)^{p-1}(1+r(s))^2$ and the
+radius intervals above. This argument does not require the last
+site of the competitor to be its largest ball.
+
+Suppose the competitor has $R$ at least that of the proposal.
+Then $\widehat F\Delta v=\Delta h\le0$, so we may replace
+$-\widehat F$ in \eqref{eq:comparison} by $-\xi\widehat F$ for
+any $\xi\ge1$. The goal is to make this larger expression
+nonpositive. At $\cV$ we will use $\xi=1$, requiring no condition
+on the competitor.
+
+\paragraph{First arc.}
+Set $\rho=-FT_1$. For all its columns and incidence vectors
+the tests are
+\begin{equation}\label{eq:testU}
+\begin{gathered}
+ \rho\one=23.451324105008\ldots,\qquad
+ \rho_e>0.002\norm{T_1\mathbf e_e},\qquad
+       0.344<\rho m_{15}<0.345,\\
+ \rho m_i>0.46+0.0009\norm{T_1m_i}\quad (i\ne15).
+\end{gathered}
+\end{equation}
+The row $\widehat\rho=-\widehat F\widehat T_1$ differs on any
+vector $d$ by less than $0.00006\norm{T_1d}$ for $d\ne0$, by
+\eqref{eq:pert}. Thus it is strictly positive, with load between
+$0.34$ and $0.35$ at 15 and above $0.46$ everywhere else.
+For \eqref{eq:I}, feasibility and the proposed equalities give
+\begin{equation}\label{eq:coreineq}
+               \widehat A_I\Delta v+\sum_{i<22}m_i\Delta u_i\le0 .
+\end{equation}
+At $\cU$ all $\Delta u_i\ge0$. Multiplying by $\widehat\rho$
+shows $\Delta h\ge0$, with equality possible only if every
+increment remains zero and every displayed row is tight. Then
+$\Delta v=0$. Thus $\cU$ uniquely maximizes $R$, since the
+last site must attain \eqref{eq:R} and Lemma~\ref{lem:p} applies.
+
+Along the whole arc choose
+$\xi=\mu_{15}/(\widehat\rho m_{15})>1$.
+Multiplying \eqref{eq:coreineq} by $\xi\widehat\rho$ proves the
+required comparison: the coefficient of the unrestricted
+$\Delta u_{15}$ is exactly $\mu_{15}$, and all others strictly
+exceed $\mu_i$. Equality requires all other increments zero,
+all retained rows tight, and $\Delta h=0$. Then
+$(\widehat\rho m_{15})\Delta u_{15}=0$, proving equality of the
+cores. Equality of the last sites follows as at $\cU$.
+
+\paragraph{Second arc.}
+For $1\le\xi\le1.04$, $0.999\le\mu\le1$ put
+$\rho=(-\xi F,\mu)T_2$. The tests in this case are
+\begin{equation}\label{eq:testV}
+\begin{gathered}
+ 65<\rho\one<78,\qquad \rho_e>0.002\norm{T_2\mathbf e_e},\\
+ \rho m_i>1+0.002\norm{T_2m_i}\quad(i\notin\{15,19\}),\\
+ \rho m_{15}>1.09\quad(\xi=1),\qquad
+ \rho m_{15}<0.95\quad(\xi=1.04).
+\end{gathered}
+\end{equation}
+It suffices to check the four corners of the parameter rectangle.
+Take $\mu=\mu_{19}$. By \eqref{eq:pert},
+$\widehat\rho=(-\xi\widehat F,\mu_{19})\widehat T_2$ differs
+from $\rho$ on $d$ by at most
+\[
+             \frac{1.04\cdot10^{-5}+78\eta}{1-6000\eta}
+                       \norm{T_2d}<0.00017\norm{T_2d}
+                   \quad(d\ne0).
+\]
+In particular the error on $m_{15}$ is less than $0.015$.
+Choose $\xi\in(1,1.04)$ so $\widehat\rho m_{15}=\mu_{15}$.
+By construction $\widehat\rho m_{19}=\mu_{19}$, all other
+loads exceed one and the row is strictly positive.
+
+Now use \eqref{eq:coreineq} on $J$ with multiplier
+$\widehat\rho$. This proves the comparison. Equality again
+forces $\Delta h=0$, equality on $J$ and zero increments outside
+15 and 19. Hence $(\Delta v,\Delta u_{19})=-\widehat T_2m_{15}
+\Delta u_{15}$. The derivative bounds used to prove strict
+monotonicity on arc II hold equally for these averaged matrices,
+so $\widehat F(\widehat T_2m_{15})_v>0$. This gives
+$\Delta u_{15}=0$ and proves uniqueness.
+
+Finally at $\cV$ take $\xi=1$: the load at 15 is strictly above
+one and $\Delta u_{15}\ge0$. Equality forces all increments
+outside 19 to vanish, and the inverse then gives $\Delta v=0$
+and $\Delta u_{19}=0$. Thus $\cV$ uniquely maximizes $T_p$
+without any threshold on $R$. The comparison proves that every
+point on the two arcs maximizes $T_p$ subject to its own lower
+bound on $R$, uniquely. Every other feasible pair is dominated,
+since $R$ varies continuously from its maximum down to its value
+at $\cV$.
+
+\subsection{Curvature and the failure of linear scalarization}
+
+On either arc take the common support product $a=h(v)$ as
+parameter. Use $H=\{15\}$ on arc I and $H=\{15,19\}$ on arc II.
+Put $X_p=R^p$ and $Y_p=T_p$. With primes on $u_i$ meaning
+differentiation with respect to $a$ we have
+\[
+ s_{22}=\frac{1-a}{2l},\qquad s_i=l+\frac{u_i}{2l},\qquad
+ M_i=\frac{\phi'(s_i)}{\phi'(s_{22})},\qquad
+ L(s)=\frac{\phi''(s)}{2l\phi'(s)}
+     =\frac{(p-1)/s+2}{2l(1-s)} .
+\]
+In the intervals of Section~\ref{sec:floor}, $0.999<M_i<1$ and
+$4<L(s)<16$. Differentiation gives
+\begin{align}
+ \frac{\dd Y_p}{\dd X_p}
+   &=1-\sum_{i\in H}M_i u_i',\label{eq:slope}\\
+ \frac{\dd^2Y_p}{\dd X_p^2}
+   &=\frac{2l}{\phi'(s_{22})}
+       \sum_{i\in H}M_i\big[u_i''+L(s_i)(u_i')^2+L(s_{22})u_i'\big].
+       \label{eq:bend}
+\end{align}
+We bound both derivatives on the full arcs, rather than estimating
+the second derivative by differencing nearby solutions.
+
+Write $Z_{22}=p(v)$ and use the 69 ambient coordinates of
+$Z_0,\ldots,Z_{22}$ and the $|H|$ size increments as unknowns.
+Impose the core equations on $I$ or $J$, the three equations
+$Z_i\cc Z_{22}=a$ for $i\in S$, the 23 equations
+$|Z_i|^2/2=1/2$ and $\sum_{i<22}x_i\times Z_i=0$.
+The last constraint is exactly the slice in \eqref{eq:slice}.
+The systems have orders 70 and 71. Denote their Jacobians by
+$B$. The first derivative right side is 1 on the three support
+equations and zero elsewhere. For the second derivative it is
+$-2Z_i'\cc Z_j'$ on every product equation, $-|Z_i'|^2$ on
+each norm equation and zero on the rotation equations.
+
+Use the inverse $T$ at $(X,p)$, enclosing all entries of $B$
+by allowing each core coordinate to vary by $3.1\cdot10^{-7}$
+and each last coordinate by $1.6\cdot10^{-6}$. The maximum
+absolute row sum of $D=\mathrm{Id}-TB$ is less than $0.001$
+on both boxes. For either right side $b$, start with the box
+$\norm y_\infty\le2\norm{Tb}_\infty$ and replace it six times
+by the interval evaluation of $Tb+Dy$. Each box contains the
+solution by the geometric series and induction. The resulting
+bounds are
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+ \text{arc}&\dd Y_p/\dd X_p&
+     \text{sum in \eqref{eq:bend}}\\ \hline
+ \mathrm{I}&(-1.92,-1.89)&>700\\
+ \mathrm{II}&(-0.04,-0.02)&>1200 .
+\end{array}
+\]
+These computations use the full intervals for $M_i$ and $L$,
+independently, for every $p\in[1,3]$.
+
+Consequently each arc lies strictly below its open secant.
+No interior point can maximize $Y_p+\xi X_p$. The two
+negative secant slopes are in the respective intervals in the
+table, so the only possible transitions are between consecutive
+endpoints. In particular, for $0<\xi<0.02$ the unique maximizer
+is $\cV$; for $0.04<\xi<1.89$ it is $\cC$; for $\xi>1.92$ it is
+$\cU$. At $m=\rs$ shrink all radii to $\rs$. By the equal-ball
+theorem the resulting core is $X$ and every core slot has a
+contact. Thus all core radii were already $\rs$. Increasing
+the last ball to $R_0$ at $p$ dominates every other possibility,
+by Proposition~\ref{prop:plateau}. This completes the proof of
+Theorem~\ref{th:floor}.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/frontier.pdf}
+\caption{\small The floor $m_+$ and the volume objective. Left:
+the frontier, translated and magnified. The two arcs appear linear
+at this scale. Right: height of the secant above the arc, at the
+indicated fraction of its $R^3$ interval, measured from the left.
+The gap for arc I is further magnified by 100. All sampled points
+are for illustration; the sign follows from \eqref{eq:bend}.}
+\label{fig:frontier}
+\end{figure}
+
+\newpage
+\subsection{Magnitude of the effect}
+
+At the lower end of the certified range the three distinguished
+packings are as follows. The entries in the two right columns are
+rounded to 18 decimal places. Apart from the displayed core slot,
+all core radii equal $m_+$.
+\begin{center}
+\begin{tabular}{@{}clrr@{}}
+\toprule
+&Enlarged core slot&Its radius&Radius in slot 22\\
+\midrule
+$\cU$&none&---&0.593080598639124975\\
+$\cC$&15&0.593012815898948828&0.593080595998398838\\
+$\cV$&19&0.593012846886856401&0.593080565790912166\\
+\bottomrule
+\end{tabular}
+\end{center}
+Figure~\ref{fig:frontier} illustrates why the sign of the
+curvature is hard to resolve by sampling.
+
+There is also a simple limiting response formula. On the
+largest-ball branch, \eqref{eq:I} gives
+$v=tT_1\one+O(t^2)$ at $x=0$, whence
+$h(v)=h-t\rho\one+O(t^2)$ with $\rho$ from \eqref{eq:testU}.
+Differentiating \eqref{eq:R} therefore gives
+\[
+ \left.\frac{\dd R_{\cU}}{\dd m}\right|_{\rs-}
+ =-\frac{R_0(1+R_0)}{\rs(1+\rs)}
+          \left(1+\frac{2(1-c)\rho\one}{1-h}\right)
+ =-47.90679687832\ldots .
+\]
+Thus the gain in largest radius is almost 48 times the decrease
+of the floor, to first order. This gain is in addition to the
+clearance $R_0-\rs$ already present at the equal-ball optimum.
+
+\section{Checking the numerical inequalities}\label{sec:check}
+
+The inputs from \cite{T23} are the marked equal core,
+its global localization and the strict margins stated in
+Section~\ref{sec:input}. To check the additional calculations,
+run the following in the supplied source directory with
+\texttt{python-flint} installed and assertions enabled:
+\begin{verbatim}
+python -B certificate/radii.py --export tables
+\end{verbatim}
+The program first recovers $c,X$ by algebraic isolation, in the
+orthonormal frame of \cite{T23}. It uses Arb real balls at 1024
+bits. The 41-dimensional space $W$ needs no numerical basis:
+append the 22 rows $x_i\cc v_i=0$ and the three rows
+$\sum_i x_i\times v_i=0$ to each reference matrix. Solve with
+zero right sides on these 25 rows. The resulting inverse columns
+are in the ambient Euclidean metric used throughout the paper.
+The code checks all price differences and all loads in
+\eqref{eq:testU} and \eqref{eq:testV}; the function
+\texttt{derivatives} performs the two box solves for
+\eqref{eq:slope}--\eqref{eq:bend}.
+
+For the sample designs a proposed vector is always $Tz$ with
+$z$ dyadic and $T$ the exact reference inverse, so the slice
+conditions hold identically. The program verifies the size of
+the proposal and a final maximum absolute residual below $10^{-55}$.
+At $\cC$ one can use $[A_J\ \ m_{15}]$ instead of
+$[A_J\ \ m_{19}]$: the sum of inverse column lengths is below
+340, and the final coordinate of its inverse applied to $\one$
+is between 71 and 72. Its solution is the crossing already
+constructed. In every case \eqref{eq:pert} bounds the Euclidean
+error by $6100$ times the maximum residual. We enlarge each
+coordinate by $10^{-49}$ before evaluating directions and radii.
+
+The files \texttt{prices.csv} and \texttt{designs.csv} give
+decimal values for reuse; the latter contains the directions
+$y_i$, not the centers $(1+r_i)y_i$. Neither file is an input
+to the proof. Alternatively the option \texttt{--profile}
+followed by 23 positive decimal ratios in any order returns the
+optimal multiplier in Theorem~\ref{th:sort}. If the two scale
+enclosures overlap, the program encloses their minimum without
+deciding the omitted edge.
+
+\begin{thebibliography}{9}\small
+\bibitem{DKO}
+M. Dostert, A. Kolpakov and F. M. de Oliveira Filho,
+\emph{Semidefinite programming bounds for the average kissing
+number}, \href{https://arxiv.org/abs/2003.11832}{arXiv:2003.11832}
+(2020).
+\bibitem{KS}
+G. Kuperberg and O. Schramm,
+\emph{Average kissing numbers for non-congruent sphere packings},
+Math. Res. Lett. \textbf{1} (1994), 339--344.
+\href{https://arxiv.org/abs/math/9405218}{arXiv:math/9405218}.
+\bibitem{KKLS}
+R. Kusner, W. Kusner, J. C. Lagarias and S. Shlosman,
+\emph{Configuration spaces of equal spheres touching a given
+sphere: the twelve spheres problem}, in \emph{New Trends in
+Intuitive Geometry}, Bolyai Soc. Math. Stud. \textbf{27}
+(2018), 219--277.
+\href{https://arxiv.org/abs/1611.10297}{arXiv:1611.10297}.
+\bibitem{T23}
+\emph{The Tammes problem for 23 points}, companion manuscript
+and computation, supplied with this paper.
+\end{thebibliography}
+\end{document}

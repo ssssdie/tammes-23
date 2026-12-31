@@ -1,0 +1,32 @@
+# Locally compiled checkers, language caches and environments
+/build/
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.olean.*
+.lake/
+.venv/
+*.exe
+*.pdb
+
+# Proof streams can be regenerated; keep the text inputs and run/*.csv.
+*.bin
+*.zip
+/trees/
+/my-trees/
+/reproduced/
+/generated.csv
+/replayed.csv
+/fresh*.csv
+/my-*.csv
+
+# TeX intermediates (the PDFs are part of the release)
+*.aux
+*.out
+*.log
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+.DS_Store
+Thumbs.db

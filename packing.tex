@@ -1,0 +1,1160 @@
+% Anonymous manuscript. The accompanying certificate is part of the proof.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,graphicx,booktabs,enumitem}
+\usepackage[letterpaper,textwidth=6.14in,textheight=8.98in,centering]{geometry}
+\usepackage{color}
+\definecolor{link}{rgb}{0.02,0.30,0.36}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  pdfauthor={},pdftitle={The Tammes problem for 23 points: geometric proof}]{hyperref}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.2em}
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{14pt plus 3pt minus 3pt}
+\setlength{\abovecaptionskip}{7pt}
+\setcounter{topnumber}{2}
+\renewcommand{\topfraction}{.84}
+\renewcommand{\bottomfraction}{.78}
+\renewcommand{\textfraction}{.12}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{calculation}[theorem]{Calculation}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\OO}{\mathrm{O}(3)}
+\newcommand{\cs}{c_\ast}
+\newcommand{\rs}{r_\ast}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Cset}{\mathcal C}
+\newcommand{\Kset}{\mathcal K}
+\newcommand{\ang}[1]{#1^{\circ}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\bpair}[2]{\{#1,#2\}}
+\newcommand{\cc}{\mathbin{\cdot}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Num}{num}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\diag}{diag}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries The Tammes problem for 23 points\par}
+  \vspace{.35em}{\small Geometric proof \enspace$\cdot$\enspace 15 December 2026\par}
+\end{center}
+
+\begin{abstract}
+The largest possible minimum angle between 23 unit vectors in
+three dimensions is $43.7099642052625509948\ldots{}^\circ$.
+There is a unique rigid core of 22 points. The remaining point
+can range over a closed curvilinear triangle, giving exactly seven
+nonisomorphic contact graphs at the optimum.
+
+We prove a global upper bound by examining one configuration in
+each connected component at a fixed, slightly smaller angle.
+A stereographic projection reduces this task to a finite search
+among 21 points in a truncated disk. Subdivision, checked by integer
+inequalities, places each representative inside a rigidity barrier.
+Continuity then confines the entire component. The reference packing
+and every geometric input to the search are certified by rational
+calculations from a table of decimal coordinates.
+\end{abstract}
+
+\begin{center}\small
+\textbf{Keywords:} Tammes problem, spherical codes, rigidity, computer-assisted proof\\
+\textbf{Mathematics Subject Classification (2020):} 52C17, 52C25, 65G20
+\end{center}
+
+\section{The optimum and the equality cases}
+
+Let $\sph$ be the unit sphere in $\RR^3$. For an ordered tuple
+$Y=(y_0,\ldots,y_{n-1})$ on $\sph$ put
+\[
+ M(Y)=\max_{i<j}y_i\cc y_j,\qquad
+ \Cset_n(c)=\{Y\in(\sph)^n:M(Y)\le c\}.
+\]
+For 23 equal balls of radius $r$ touching a central unit ball, write
+their centers as $(1+r)y_i$. Their closest centers are
+$(1+r)\sqrt{2-2M(Y)}$ apart. For fixed directions the largest
+admissible radius is therefore
+\begin{equation}\label{eq:radius}
+          r(c)=\frac{s}{1-s},\qquad s=\sqrt{(1-c)/2},\qquad c=M(Y).
+\end{equation}
+Maximizing $r$ is equivalent to minimizing $M$.
+
+\begin{theorem}\label{th:global}
+Let $(X,\cs)$ be the unique zero in the rational box of
+Section~\ref{sec:core}, with $X=(x_0,\ldots,x_{21})$. Then
+\[
+\begin{aligned}
+ \min_{Y\in(\sph)^{23}}M(Y)&=\cs=0.72284698486839966689606899\ldots,\\
+ \arccos\cs&=43.7099642052625509948\ldots{}^\circ,\\
+ r(\cs)&=0.59301280828395698476497238\ldots .
+\end{aligned}
+\]
+Every optimum, up to isometry and relabeling, is of the form
+$(X,y)$ with $y$ in the closed curvilinear triangle
+\[
+             \Kset=\{y\in\sph:x_i\cc y\le\cs\ \ (0\le i<22)\}.
+\]
+Distinct points of $\Kset$ give inequivalent packings. There are
+seven nonisomorphic contact graphs, including three attaining the
+maximum of 45 contacts. With labels retained the optimal space has
+$2\cdot23!$ components, each homeomorphic to
+$\SO\times\overline{\mathbb D}^{\,2}$.
+\end{theorem}
+
+\paragraph{What was known.}
+Deleting one point from an optimal configuration of 24 points
+\cite{Robinson} does not solve the 23-point problem. Tarnai and
+G\'asp\'ar \cite[\S\S3,5]{TG} gave a better packing, with separation
+about $\ang{43.709964}$, and studied its local optimality. They
+noted a point with just two contacts. The entry in Cohn's table
+\cite{Cohn} has an isolated point; Kusner's numerical atlas
+\cite{Atlas} lists 44 contacts. The corners, interior and sides of
+the same small triangle account for all three contact counts.
+For comparison, the December 2026 table \cite{Bounds} lists an
+upper bound of $\ang{44.64047}$ attributed to K.~Hashimoto.
+
+The seven graphs answer negatively, at 23 points, the question
+of uniqueness of the maximal contact graph in \cite[arXiv version,
+\S6, question~2]{MTQ}. Here maximal refers to attaining the optimal
+angle, not to the number of contacts. We also identify the unique
+optimum in which no point can be shifted to improve its own nearest
+distance (Corollary~\ref{cor:shift}).
+
+\paragraph{Strategy.}
+We do not classify candidate graphs. Instead, use the ten decimal
+places reported by H\'ars \cite[p.~7]{Hars} as an exact rational
+threshold:
+\[
+          c_+=0.7228469849,\qquad 0<c_+-\cs<3.17\cdot10^{-11}.
+\]
+Suppose even a single packing had $M<\cs$. It would have no contacts
+at $c_+$, but its component in $\Cset_{23}(c_+)$ would have a member
+with the largest possible number of such contacts. It is enough to
+locate those representatives to modest accuracy: a whole interval
+of distances from the core is forbidden by a one-sided rigidity
+estimate. One cannot move from the near side of this interval to
+the far side within a connected set.
+
+For 14 points Musin and Tarasov \cite{MT} used irreducible contact
+graphs. Recent preprints treat 15 and 16 points \cite{Fifteen,Sixteen};
+the former also uses replayable trees and local rigidity. For
+position searches see Mark\'ot \cite{Markot}. Here a single
+marked edge per representative suffices for a global position
+search, with no incidence taken from the proposed packing.
+
+\subsection*{Methodology}
+OpenAI Codex (session model \texttt{gpt-6.3-astra}) selected the
+problem in response to a request for a 23-ball problem, searched
+the literature, formulated the results, developed the proofs and
+algorithms, wrote and ran the programs, and drafted this text
+and its figures. This is the shorter geometric version of the same
+unsigned study. The generation and replay programs are separate
+implementations from the same project. The argument below requires
+only rational geometry and the finite integer replay. The larger
+study also uses algebraic elimination, ball arithmetic and Lean.
+Section~\ref{sec:reproduce} specifies the scope of verification.
+
+\section{A reference packing from rational data}\label{sec:core}
+
+We number the points from zero, as in the supplied data. The
+contact graph on the first 22 points is shown in Figure~\ref{fig:graph}.
+Its edge set $E$ is given by the following lists of larger neighbors:
+\begin{equation}\label{eq:edges}
+\begin{array}{r@{\ :\ }l@{\qquad}r@{\ :\ }l@{\qquad}r@{\ :\ }l}
+ 0&4,5,6,7,12 &7&16        &14&15\\
+ 1&2,6,10,14,15 &8&9,13,18,19 &15&21\\
+ 2&3,6,10,12 &9&13,16,20  &16&\varnothing\\
+ 3&10,12,18,19 &10&17     &17&21\\
+ 4&6,7,11,14 &11&14,16,20 &18&\varnothing\\
+ 5&7,12,18 &12&\varnothing &19&\varnothing\\
+ 6&\varnothing &13&17,19 &20&21
+\end{array}
+\end{equation}
+The minimum degree is three. The graph has no nontrivial automorphism:
+start each vertex with its degree, then replace its color by the
+pair consisting of its color and the multiset of its neighbors'
+colors. After two rounds all 22 colors are distinct.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.84\linewidth]{figures/contacts.pdf}
+\caption{\small The marked contact graph $G$. The shaded double fan
+has hubs 0 and 2, and common rim endpoints 6 and 12. The dashed
+edge $\{8,19\}$ is omitted in forming the square matrix
+$\mathcal B$, along with $\{2,10\}$. Point 22 lies in the exterior hexagonal face
+of this planar drawing. The drawing encodes incidences, not distances.}
+\label{fig:graph}
+\end{figure}
+
+\paragraph{A square system.}
+Table~\ref{tab:seed} gives rational vectors $\widehat x_i$.
+Let $c_0=0.722846984868399667$ and take the closed box of
+radius $\rho=10^{-15}$ in the maximum norm about
+$z_0=(\widehat x_0,\ldots,\widehat x_{21},c_0)$.
+For $z=(x_0,\ldots,x_{21},c)$ define the following 67 rows of $\Phi$:
+\begin{equation}\label{eq:system}
+ \begin{aligned}
+ |x_i|^2-1 &\quad (0\le i<22),\\
+ x_i\cc x_j-c &\quad (ij\in E\setminus\{\{3,12\}\}),\\
+ \sum_i\widehat x_i\times x_i &\quad\text{(three scalar rows)} .
+ \end{aligned}
+\end{equation}
+The last rows fix the rotational freedom. There are 43 proposed
+contacts, one too many; the omitted one will follow by reflection.
+
+\begin{table}[tb]
+\centering\small
+\caption{Numerators of the starting vectors $\widehat x_i$ over
+$10^{18}$. The first 22 rows specify the box. The final row gives
+a feasible extra point after normalization; it is not a variable of
+\eqref{eq:system}.}
+\label{tab:seed}
+\begin{tabular}{@{}r@{\qquad}rrr@{}}
+\toprule
+$i$&$10^{18}\widehat x_{i,1}$&$10^{18}\widehat x_{i,2}$&$10^{18}\widehat x_{i,3}$\\
+\midrule
+$0$&$333333333333333333$&$-666666666666666667$&$-666666666666666667$\\
+$1$&$-509765246700330999$&$408576958032631600$&$-757102544323654926$\\
+$2$&$216391823212854198$&$351027705753896755$&$-911018182387032566$\\
+$3$&$669146595460498352$&$631942987379472760$&$-391012652590081409$\\
+$4$&$-370496694396666265$&$-803420576363649748$&$-466098248137282885$\\
+$5$&$808415147764163087$&$-580054547016808589$&$-100008356403709368$\\
+$6$&$-219723092067773179$&$-251561946400313244$&$-942570076936172846$\\
+$7$&$188538171145433850$&$-982033538806555898$&$-7967852923326677$\\
+$8$&$683796941441003289$&$69610184107445740$&$726344384671938266$\\
+$9$&$42848412897492656$&$-215702327811969953$&$975518589924694074$\\
+$10$&$-26455583660229849$&$888969616068676752$&$-457201403978493960$\\
+$11$&$-786027720747828184$&$-606539262499893011$&$119459387500774143$\\
+$12$&$769538145890280008$&$-64128631365985049$&$-635372772991474447$\\
+$13$&$101018159364121731$&$515957982209390750$&$850636639272667894$\\
+$14$&$-828977712944323396$&$-218835330893764945$&$-514691217521938453$\\
+$15$&$-902969230868307320$&$411155109920670411$&$-124892128219591756$\\
+$16$&$-226662462575951142$&$-784273794942199140$&$577528131458517718$\\
+$17$&$-92491533386764417$&$955115107843228153$&$281425739798945361$\\
+$18$&$990756281520430278$&$125945968500127906$&$50394480316545534$\\
+$19$&$615714110969950265$&$707070612023669649$&$347774759240743348$\\
+$20$&$-658582308633902131$&$-195146730906773358$&$726764814896015083$\\
+$21$&$-636597032781541129$&$530139915675576420$&$560085607439818232$\\
+\midrule
+$22$&$504302248573861680$&$-642726246270796143$&$576699414286159070$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:box}
+The system $\Phi=0$ has a unique zero $(X,\cs)$ in the box.
+Its contact set at $\cs$ is exactly $E$. The normalized last row
+of Table~\ref{tab:seed} lies strictly inside $\Kset$.
+\end{lemma}
+\begin{proof}
+Let $J_0=\Phi'(z_0)$. Round the entries of an approximate inverse
+$N$ to multiples of $10^{-32}$. The following inequalities in
+the induced infinity norm are verified by integer multiplication
+in \texttt{core\_only.py}:
+\[
+ \norm{N\Phi(z_0)}_\infty<1.34\cdot10^{-16},\quad
+ \norm N_\infty<124,\quad
+ \norm{I-NJ_0}_\infty<4\cdot10^{-31}.
+\]
+Each Jacobian row varies by at most $6\rho$ in $1$-norm.
+Consequently $z\mapsto z-N\Phi(z)$ contracts the box into itself,
+with Lipschitz constant less than $7.5\cdot10^{-13}$. Since $N$ is
+nonsingular this proves existence and uniqueness. In particular
+one step from $z_0$ gives an error less than $10^{-27}$ in each
+coordinate. Direct bounds in the original box separate all pairs
+and give slack greater than $0.000019$ on nonedges, including
+those to the normalized last point. For this last normalization
+the error per coordinate is below $\rho$, since the squared norm
+differs from one by less than $\rho$.
+
+Reflection in the plane spanned by $x_6,x_{12}$ interchanges $x_0$
+and $x_2$: they are distinct solutions on the sphere of the same
+two independent linear equations. The spanning vectors are neither
+equal nor opposite since they are distinct and have a common
+positive product with $x_0$. The reflection sends $x_4$ to $x_1$:
+the determinants on the triples $(0,6,4)$ and $(2,6,1)$ have
+opposite signs, checked at the seed with allowance $18\rho$.
+Both triangles have the same Gram matrix. Next $x_7$ must map
+to $x_{10}$, since the other common neighbor of $x_2,x_1$ is
+$x_6$, already fixed. Likewise $x_5$ maps to $x_3$. This proves
+$x_3\cc x_{12}=\cs$ exactly.
+\end{proof}
+
+For the rest of this proof the program \texttt{rational.py}
+encloses the first iterate and its error on a grid of denominator
+$10^{32}$. At every operation the endpoints are rounded outward,
+using integer division or integer square root. This gives
+\[
+\begin{aligned}
+ 0.72284698486839966689606899 &< \cs < 0.72284698486839966689606900,\\
+ 0.59301280828395698476497238 &< r(\cs)<0.59301280828395698476497239 .
+\end{aligned}
+\]
+For the displayed angles, \texttt{degrees.py} brackets $\pi$ by
+Machin's formula $16\arctan(1/5)-4\arctan(1/239)$ with 24 and 25
+terms of the alternating series, and compares the cosine at both
+endpoints using 14 and 15 terms. All arguments of the cosine in
+this test are between zero and one radian.
+
+\section{A forbidden interval of core distances}\label{sec:rigidity}
+
+Use the Euclidean norm on tuples of vectors. Write
+\[
+ W=\left\{v:x_i\cc v_i=0,\quad\sum_{i<22}x_i\times v_i=0\right\},
+ \qquad (Av)_{ij}=x_i\cc v_j+x_j\cc v_i\quad(ij\in E).
+\]
+This is the space of first variations orthogonal to rotations;
+it has dimension 41. A positive equilibrium stress and injectivity
+of $A$ give infinitesimal rigidity \cite{CJKT}. We need a numerical
+lower bound on the largest variation.
+
+\begin{lemma}\label{lem:linear}
+For all $v\in W$, $\norm v\le9007\max_{e\in E}(Av)_e$.
+\end{lemma}
+\begin{proof}
+Omit $a=\{2,10\}$ and $b=\{8,19\}$, put $I=E\setminus\{a,b\}$,
+and append the 22 radial and three rotation rows of $W$ to $A_I$.
+Call this square matrix $\mathcal B$. Its inverse on the first 41
+columns is denoted by $T$. Thus $T$ inverts $A_I$ on $W$.
+As before, use a rational approximate inverse $N_0$; we check
+\[
+       \norm{I-N_0\mathcal B}_\infty<10^{-20},\qquad
+       \norm{N_0}_\infty<20000 .
+\]
+In particular the inverse exists and differs from $N_0$ by less
+than $10^{-15}$ in this norm, by the geometric series.
+Define
+\[
+ \widetilde\omega_a=\widetilde\omega_b=1,\quad
+ \widetilde\omega_I^{\mathsf T}=-(A_a+A_b)T,\quad
+ \omega=\widetilde\omega/\sum_e\widetilde\omega_e,\quad U=T\one_I .
+\]
+Then $\omega^{\mathsf T}A|_W=0$ exactly. With the above error bound
+\texttt{rational.py} checks
+\[
+ \min_e\omega_e>0.00037,\quad
+ 9006.91228<\norm U<9006.91229,\quad
+ \max_{e\in I}\norm{U-T\mathbf e_e/\omega_e}<6000 ,
+\]
+where $\mathbf e_e$ denotes the coordinate vector indexed by $e$.
+
+If $Av\le\one$ then $\sigma=\one-Av\ge0$ and
+$\omega^{\mathsf T}\sigma=1$. Thus $\sigma$ is a convex combination
+of the vectors $\mathbf e_e/\omega_e$ in the full edge space.
+Applying the affine map $\sigma\mapsto U-T\sigma_I$ expresses
+$v$ as a convex combination of the vectors just bounded; the two
+omitted edges give $U$. For $v\ne0$ the maximum variation is
+positive by equilibrium, positivity and injectivity. Scale to
+make it one.
+\end{proof}
+
+\begin{theorem}\label{th:sharp}
+For a tuple $Z$ of 22 unit vectors put
+$D=\min_{Q\in\SO}\norm{QZ-X}$. If $D\le2$, then
+\begin{equation}\label{eq:growth}
+ M(Z)-\cs\ \ge\
+ \frac D{9007}\sqrt{1-D^2/4}-\frac{1+\cs}{2}D^2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use a minimizing rotation and write $z_i=x_i+\Delta_i$ in this
+frame. Stationarity for rotations gives $\sum x_i\times\Delta_i=0$.
+Since $x_i\cc\Delta_i=-|\Delta_i|^2/2$, the tuple
+$v_i=\Delta_i+|\Delta_i|^2x_i/2$ belongs to $W$ and
+$\norm v^2=D^2-\sum_i|\Delta_i|^4/4\ge D^2-D^4/4$. On a contact,
+\[
+ z_i\cc z_j-\cs=(Av)_{ij}+\Delta_i\cc\Delta_j
+   -\tfrac{\cs}2(|\Delta_i|^2+|\Delta_j|^2)
+ \ge (Av)_{ij}-\tfrac{1+\cs}2D^2 .
+\]
+Take the maximum and apply Lemma~\ref{lem:linear}.
+\end{proof}
+
+The right-hand side of \eqref{eq:growth} is strictly positive up
+to $D=0.000123$ for $D>0$. More importantly, on
+$[3\cdot10^{-7},0.000123]$ it exceeds $c_+-\cs$. We will use the
+whole forbidden interval, not just local minimality.
+
+\section{The movable point}\label{sec:chamber}
+
+Put $\mathcal P=\{y\in\RR^3:x_i\cc y\le\cs,\ 0\le i<22\}$.
+We need its intersection with the whole sphere, not just the
+component containing the last seed point.
+
+\begin{calculation}\label{calc:polar}
+The polytope $\mathcal P$ is bounded with 40 simple vertices.
+Only the vertex $w$ with active normals $5,9,16$ lies outside
+the unit ball. All others are strictly inside. Moreover
+$1.00002751<|w|<1.00002752$.
+\end{calculation}
+\begin{proof}[Verification]
+The alternating signed minors of the four normals $9,10,11,12$
+all have the same strict sign, so these normals positively span
+$\RR^3$. For each triple $a,b,d$ of normals with determinant
+bounded away from zero form
+\[
+           \cs\frac{b\times d+d\times a+a\times b}{a\cc(b\times d)} .
+\]
+Keep it only if all remaining inequalities hold strictly. The
+routine \texttt{polar} in \texttt{rational.py} exhibits 40 such
+vertices and separates their squared norms from one. This is
+exhaustive: a three-dimensional polytope with at most 22 facets
+has at most $2\cdot22-4$ vertices by Euler's formula. No decision
+on a vanishing determinant is required.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.985\linewidth]{figures/chamber.pdf}
+\caption{\small Left: the hemisphere seen from the point of greatest
+clearance. The dashed circle passes through the three closest core
+points. Right: the entire chamber in a magnified orthographic
+projection, with angular scale at the center. The labels give the
+two contacts at each corner. The dotted circle is the largest
+spherical disk centered at $p$ inside the chamber.}
+\label{fig:chamber}
+\end{figure}
+
+\begin{proposition}\label{prop:chamber}
+The set $\Kset=\mathcal P\cap\sph$ is a closed curvilinear
+triangle with sides supported by $5,9,16$. Its angular diameter
+is $0.01572820297\ldots{}^\circ$. Its unique point of greatest
+clearance is $p=w/|w|$.
+\end{proposition}
+\begin{proof}
+Let $\Delta$ be the triangle of the three neighbors of $w$.
+In affine coordinates with $w$ at zero and the neighbors at
+the coordinate unit vectors, $\mathcal P$ lies in the nonnegative
+octant and contains the unit simplex. Cutting at $\Delta$ leaves
+on the far side only vertices in the open unit ball: the only
+edges from $w$ meet the plane at the three neighbors, and no
+other vertex can lie in the unit simplex. Thus each segment from
+$w$ to $\Delta$ crosses the sphere once, and these crossings give
+a homeomorphism from $\Delta$ to $\Kset$. The three sides
+correspond to the three incident facets. If $m(y)=\max_i x_i\cc y$
+for unit $y$, then $m(y)>0$ and the radial extent of $\mathcal P$
+is $\cs/m(y)$. Only $w$ maximizes the norm, so only $p$ minimizes
+$m$.
+
+For $y\in\Kset$, taking the inner product with $y$ in its expression
+as a convex combination of $w$ and a point of $\Delta$ gives
+$w\cc y>1$. Hence $|p-y|^2<2(1-1/|w|)$ and $x\cc y>0.9998$ for
+$x,y\in\Kset$. A minimum of $x\cc y$ at fixed $x$ must be on the
+boundary, since $-x$ is unavailable. On a side $x_i\cc y=\cs$,
+parametrized by angle about $x_i$, the second derivative is
+$-x\cc y+\cs\,x_i\cc x<0$. The minimum is therefore at an endpoint.
+Applying this to both variables leaves three comparisons.
+For supporting normals $a,b$ a corner has the form
+\[
+ y=q\pm(a\times b)\sqrt{(1-|q|^2)/|a\times b|^2},
+                  \qquad q=\frac{\cs(a+b)}{1+a\cc b}.
+\]
+The branch satisfying the other inequalities strictly is certified
+by substitution. The corners $(5,9)$ and $(5,16)$ give the stated
+diameter; both other distances are below $\ang{0.014}$.
+\end{proof}
+
+For one fixed labeling and handedness the packings
+\begin{equation}\label{eq:component}
+       (Qx_0,\ldots,Qx_{21},Qy),\qquad Q\in\SO,\quad y\in\Kset ,
+\end{equation}
+form a connected compact set homeomorphic to
+$\SO\times\overline{\mathbb D}^{\,2}$: the frame is determined
+by the spanning core. It is also relatively open in
+$\Cset_{23}(\cs)$, since \eqref{eq:growth} forces $D=0$ as soon
+as $D<0.000123$ there. It is therefore a whole connected component.
+The last point is the unique vertex of degree at most two; the
+core is asymmetric and no rotation realizes a reflection of a
+spanning labeled tuple. We have found $2\cdot23!$ distinct
+components. It remains to prove exhaustion.
+
+\section{A representative of each component}\label{sec:representative}
+
+In this and the next section put $c=c_+=0.7228469849$ and
+$\theta=\arccos c$. Here a \emph{contact} means equality at this fixed threshold,
+whether or not the configuration has any such pair. We have not
+yet established optimality of $\arccos\cs$. By the rational
+interval for $\cs$ we have $0<c_+-\cs<3.17\cdot10^{-11}$.
+
+\begin{lemma}[Choosing an edge]\label{lem:choose}
+Every connected component of $\Cset_{23}(c)$ contains a configuration
+whose contact graph has minimum degree at least two and a vertex of
+degree at least three.
+\end{lemma}
+\begin{proof}
+Choose in the component a tuple with as many contacts as possible.
+Its contact graph is connected. Otherwise, rotate the vertices of
+one graph component as a body along a continuous path of rotations
+ending with one vertex coincident with a vertex outside it. Stop
+at the first new contact. All old contacts have been maintained
+and the path up to that instant is feasible, a contradiction.
+
+Suppose $q$ has just one neighbor $p$. By connectivity $p$ has
+another neighbor $x$. Move $q$ toward $x$ on their common contact
+circle about $p$, stopping at the first additional contact. This
+preserves every old contact, again a contradiction.
+
+If there is no vertex of degree at least three, the graph is a
+23-cycle. Within the same component impose equality on all its
+edges. This leaves a nonempty compact set, on which no nonedge
+can be tight by maximality. Minimize, over this set and all triples
+of consecutive vertices, the distance between the ends of the triple.
+Label the minimizing cycle $v_0,v_1,\ldots,v_{22},v_0$, with
+$v_0,v_1,v_2$ the chosen triple. The minimum lies strictly between
+$\theta$ and $2\theta$. For the upper inequality, equality in every
+two-step triangle inequality would put the whole cycle on one great
+circle, which cannot accommodate even nine points at separation
+$\theta$.
+
+The complementary chain $v_2,v_3,\ldots,v_{22},v_0$ has an interior
+vertex $v_j$ not on a great circle with its two neighbors. Otherwise
+its 22 distinct vertices would be on one great circle. Both $v_1$
+and $v_j$ are transverse intersections of the two contact circles
+about their respective neighbors: the three vectors at each turn
+are linearly independent. Apply a small rotation to the block
+$v_2,\ldots,v_{j-1}$ moving $v_2$ toward $v_0$, with
+$v_{j+1},\ldots,v_{23}=v_0$ fixed. Adjust $v_1$ and $v_j$
+continuously using these transverse intersections. This works
+also for $j=3$ or $22$. All edges remain contacts; every nonedge
+stays slack for a sufficiently small motion. The path stays in
+the component and decreases the chosen distance, a contradiction.
+\end{proof}
+
+\subsection{The marked disk}
+
+Choose a vertex $A$ with at least three neighbors and select any
+three. Write them as $cA+\sqrt{1-c^2}\,u$ and similarly for $v,w$,
+with $u,v,w$ unit vectors in $A^\perp$. Order them so that
+\[
+ x=u\cc v\ \ge\ y=u\cc w\ \ge\ z=v\cc w .
+\]
+By separation $x\le c/(1+c)<0.42$. From $|u+v+w|^2\ge0$
+we get $x\ge-1/2$, and from
+$2y\ge (u+v)\cc w\ge-\sqrt{2+2x}$ we get $y>-17/20$.
+Use the neighbor in direction $u$ as $B$. With $A=(0,0,1)$
+and $u=(1,0,0)$, we have $v_2w_2=z-xy\le0$. Indeed if
+$y\le0$ then $xy\ge y$; otherwise a positive product would
+equal $\sqrt{(1-x^2)(1-y^2)}\ge1-0.42^2>z$, which is impossible.
+Choose the sign of the second coordinate so that
+$v_2\ge0$ and $w_2\le0$. Thus $B=(\sqrt{1-c^2},0,c)$.
+For the remaining 21 points use the chart
+\begin{equation}\label{eq:chart}
+ L_s=1+|s|^2,\qquad
+ Y(s)=(2s_1,2s_2,|s|^2-1)/L_s,\qquad
+ |Y(s)-Y(t)|=\frac{2|s-t|}{\sqrt{L_s L_t}} .
+\end{equation}
+The inequalities with $A,B$ give exactly
+\begin{equation}\label{eq:domain}
+ \Omega=\{s: |s|^2\le R^2,\ s_1\le d\},\qquad
+ R^2=\frac{1+c}{1-c},\qquad d=\frac{c}{\sqrt{1-c^2}} .
+\end{equation}
+In particular $Y$ preserves the azimuth about $A$. The two selected
+neighbors other than $B$ and a neighbor of $B$ other than $A$
+give a point on each of
+\begin{equation}\label{eq:marks}
+\begin{aligned}
+ \Gamma_+&=\{s\in\Omega:|s|=R,\ s_2\ge0,\ s_1\ge-R/2\},\\
+ \Gamma_-&=\{s\in\Omega:|s|=R,\ s_2\le0,\ s_1\ge-17R/20\},\\
+ W_0&=\{s\in\Omega:s_1=d\}.
+\end{aligned}
+\end{equation}
+The point on $W_0$ need not be different from both points on
+the arcs. No further incidences are required.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.975\linewidth]{figures/cover.pdf}
+\caption{\small Left: the domain $\Omega$ after normalizing one
+contact. The marked arcs and the straight side must each carry a
+point. Right: the 28 closed polygons of the outer cover, with the
+21 projections for $A=x_0$, $B=x_4$ and the free point at $p$.
+The free point is shown in red. The polygon edges are not constraints
+on the configuration.}
+\label{fig:cover}
+\end{figure}
+
+\subsection{A finite localization criterion}
+
+For any ordered contact of the exact core, send its endpoints to
+$A$ and $B_\ast=(\sqrt{1-\cs^2},0,\cs)$, and project the other
+20 core directions. Alternatively, take one of the three chamber
+corners of Proposition~\ref{prop:chamber} to $B_\ast$ and one of
+its two contacts to $A$, and project the other 21 core directions.
+In each case use both choices of handedness.
+We call the resulting lists \emph{templates}. There are $86+6=92$
+lists before reflection. Only core points occur as targets.
+
+\begin{calculation}[Global cover]\label{calc:cover}
+Suppose 21 planar points lie in $\Omega$, meet all three sets in
+\eqref{eq:marks}, and satisfy
+\begin{equation}\label{eq:pair}
+ k L_s L_t-|s-t|^2\le0\quad\text{for each pair},\qquad k=(1-c)/2 .
+\end{equation}
+For some template its targets can be matched to distinct points
+of the tuple, each within planar distance $3601/2^{28}$ of its
+target.
+\end{calculation}
+
+By \eqref{eq:chart}, the pair condition \eqref{eq:pair} is equivalent to
+$Y(s)\cc Y(t)\le c$. Thus the projected representative satisfies all
+the hypotheses. Section~\ref{sec:cover} verifies the conclusion by
+subdivision. The templates are sufficient stopping tests; we assume
+no edge, face or vertex in common with the proposed core.
+
+\subsection{From a representative to the entire component}
+
+A choice of the 22 core labels, their order and their handedness
+will be called an \emph{assignment}. For that assignment write $D$
+for the distance in Theorem~\ref{th:sharp} applied to its subtuple,
+reflecting the reference core if necessary. The distance is continuous
+on the full space of tuples.
+
+\begin{lemma}[Localization of a component]\label{lem:tube}
+Every component of $\Cset_{23}(c_+)$ admits one assignment for
+which every member $Y$ satisfies
+\[
+ D<3\cdot10^{-7},\qquad M(Y)-\cs\ge D/9050 .
+\]
+\end{lemma}
+\begin{proof}
+Normalize the representative of Lemma~\ref{lem:choose} and apply
+Calculation~\ref{calc:cover}. In the first kind of template the
+first anchor is exact and 20 further points are matched.
+The second anchor $B=(\sqrt{1-c_+^2},0,c_+)$ differs from its
+reference position by less than $2(c_+-\cs)$, since the speed of
+$u\mapsto(\sqrt{1-u^2},0,u)$ is $1/\sqrt{1-u^2}<2$ here.
+In the second kind of template only the first anchor belongs to
+the reference core and 21 further points are matched. By
+\eqref{eq:chart}, $|Y(s)-Y(t)|\le2|s-t|$. Undoing the change of
+frame gives an assignment with
+\begin{equation}\label{eq:join}
+ D^2 \le 4\cdot21\left(\frac{3601}{2^{28}}\right)^2
+             +4(c_+-\cs)^2 < (0.000123)^2 .
+\end{equation}
+
+For any tuple with $D\le0.000123$, Theorem~\ref{th:sharp}
+applied to these 22 points gives
+\begin{equation}\label{eq:barrier}
+ M(Y)-\cs\ \ge\
+ q(D):=D\left(\frac{0.99999999}{9007}-0.8615D\right).
+\end{equation}
+On $[3\cdot10^{-7},0.000123]$ the concave quadratic $q$
+is greater than $3.17\cdot10^{-11}$, by checking the two endpoints.
+This exceeds $c_+-\cs$. Hence the representative has
+$D<3\cdot10^{-7}$, and the level $D=3\cdot10^{-7}$ is excluded
+on the entire component. Connectedness gives the first assertion.
+On this smaller interval $q(D)\ge D/9050$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:global}]
+Every hypothetical improvement belongs to $\Cset_{23}(c_+)$
+and is ruled out by Lemma~\ref{lem:tube}. At equality the lemma
+gives $D=0$, so the assigned subtuple is exactly the core and
+the remaining point lies in $\Kset$ by definition. Conversely
+every such configuration attains equality. This exhausts the
+$2\cdot23!$ components in Section~\ref{sec:chamber} at $\cs$.
+Equation~\eqref{eq:radius} gives the optimal radius.
+
+The unique low-degree vertex and the asymmetry of the core show
+that no two distinct points of $\Kset$ give equivalent tuples.
+The induced bijection from $\Kset$ to the orbit space is a
+homeomorphism by compactness and the Hausdorff property of the
+quotient by a compact group. The interior, three open sides and
+three corners give the seven contact sets on the last point,
+with total edge counts $43,44,45$, respectively. An isomorphism
+must preserve the low-degree vertex and hence restrict to the
+identity on the marked core. The seven graphs are therefore pairwise
+nonisomorphic. Even among optima having the largest possible number
+of contacts, there are three different graphs.
+\end{proof}
+
+\begin{corollary}[The shift-free optimum]\label{cor:shift}
+Up to isometry and relabeling, $(X,p)$ is the only optimum in
+which no point can be shifted, in the sense of
+\cite[arXiv version, \S2.1]{MTQ}: a shift is an arbitrarily small
+change of one point increasing its distance to the nearest of
+the other points. This configuration also admits no Danzer flip.
+\end{corollary}
+\begin{proof}
+In $(X,y)$ no core point can be shifted. Such a shift would
+produce a nearby feasible core, hence a rotation of $X$ by
+Theorem~\ref{th:sharp}. Fixing the other 21 points forces the
+rotation to be the identity.
+
+It remains to find the local minima of $m(y)=\max_i x_i\cc y$
+with $m(y)\le\cs$. Radial projection is a homeomorphism from
+$\partial\mathcal P$ to $\sph$, with inverse $y\mapsto\cs y/m(y)$.
+Thus a local minimum gives a local maximum of squared norm on
+$\partial\mathcal P$, of norm at least one. Such a maximum must
+be a vertex: at a nonvertex there is a boundary segment containing
+the point in its relative interior, and squared norm is strictly
+convex on that segment. Calculation~\ref{calc:polar} leaves only
+$w$, giving $p$. This point is indeed a global minimum of $m$.
+
+In $(X,p)$ a Danzer flip would reflect a core point across the
+great circle of two of its contacts. It would still touch those
+two and be strictly farther than the optimal separation from all
+remaining points. The new tuple
+would still be optimal, with both the reflected point and $p$ of
+degree at most two, contrary to the classification.
+\end{proof}
+
+In particular the implication from maximality to irreducibility
+in \cite[arXiv version, Proposition~2.3]{MTQ} cannot hold for
+every maximizing configuration under those definitions. Even
+an optimum having the most contacts may be shifted: at each of
+the three corners the last point can move into the interior.
+
+\section{Verifying the global cover}\label{sec:cover}
+
+All the numerical work in Calculation~\ref{calc:cover} takes place
+in the plane. We give the geometric rules first, then specify the
+integer rounding and verification. We use closed sets throughout.
+
+\subsection{Interpolation up to the boundary}
+
+Write $M_0=2^{28}$, $S=2^{46}$, $K=\lfloor Sk\rfloor$ and
+$\bar k=K/S$. A necessary condition for \eqref{eq:pair} is
+\[
+ f(s,t)=\bar k L_s L_t-|s-t|^2\le0 .
+\]
+For a polygon $V$ let $\delta(V)$ be the squared diagonal of its
+axis-parallel bounding rectangle. Polygons may include points
+outside the exact disk. In particular we cannot simply apply
+separate concavity at all pairs of vertices.
+
+\begin{lemma}[Boundary correction]\label{lem:correction}
+Let $s=\sum_i\lambda_i v_i$ and $t=\sum_j\mu_j w_j$ be convex
+combinations of vertices of $V$ and $W$, respectively, with
+$|t|\le R$. Then
+\begin{equation}\label{eq:interpolation}
+ f(s,t)\ \ge\ \sum_{i,j}\lambda_i\mu_j
+ \left[f(v_i,w_j)-
+       (\bar k L_{v_i}-1)_+\,\frac{\delta(W)}4\right],
+\end{equation}
+where $u_+=\max(0,u)$. In particular the minimum over $j$ of
+the bracket is a lower bound on $f(v_i,t)$.
+\end{lemma}
+\begin{proof}
+The coefficient of $|s|^2$ is $\bar k L_t-1\le0$, since
+$k(1+R^2)=1$. Thus $f(\,\cdot\,,t)$ is concave on the whole
+plane. After interpolation in $s$ use the exact identity
+\[
+ f(v_i,t)=\sum_j\mu_j f(v_i,w_j)-
+  (\bar k L_{v_i}-1)\sum_j\mu_j|w_j-t|^2 .
+\]
+The variance sum is at most $\delta(W)/4$: replacing the mean
+by the rectangle center can only increase it, and every vertex
+is within half the diagonal of that center.
+\end{proof}
+
+\subsection{Single occupancy and coverage}
+
+The file \texttt{cover.txt} specifies 76 vertices in units of
+$1/M_0$ and 28 cyclic lists defining the polygons in
+Figure~\ref{fig:cover}. The checker \texttt{mesh.py} verifies
+the following by integer comparisons.
+\begin{enumerate}
+\item For each directed edge, all other vertices of its polygon
+lie strictly to the left. Each polygon is convex and oriented
+counterclockwise.
+\item Cancel opposite directed edges. The remaining 32 edges all
+have $\Omega$ strictly to their left. For an upward vertical edge
+the abscissa exceeds $d$. For every other remaining edge $a b$,
+$\det(a,b)>0$ and $\det(a,b)^2>R^2|a-b|^2$ in unscaled units.
+\item For each polygon, put $V=W$ in \eqref{eq:interpolation}.
+Every bracket for every ordered pair of its vertices, including
+coincident ones, exceeds $0.00429$.
+\end{enumerate}
+For a point in $\Omega$ off all the edges, sum the oriented angles
+subtended by the edges at this point. The canceled edges contribute
+zero and each remaining angle lies in $(0,\pi)$. The sum is positive
+and is $2\pi$ times the number of polygons containing the point.
+The cover is closed, so this proves coverage also on the edges.
+By the third test no two points meeting \eqref{eq:pair} fit in one
+polygon. Assign each point to any one polygon containing it;
+the choices are necessarily distinct. Up to relabeling this gives
+\begin{equation}\label{eq:roots}
+ \binom{28}{21}=1\,184\,040
+\end{equation}
+initial placements. The particular mesh is only a witness: its
+construction by numerical optimization plays no role in the proof.
+
+\subsection{Contraction of polygons}
+
+A state is a list of 21 convex polygons, allowing segments and
+points. It is always sufficient to contain the feasible tuples
+assigned to a node; the new sets need not be subsets of the
+original mesh cells.
+
+\begin{lemma}[Trimming]\label{lem:trim}
+Let $g$ be concave on a convex polygon $V$, with known lower
+bounds $g(v_i)\ge f_i$ at its vertices. Retain each vertex with
+$f_i\le0$, and on every edge between a retained and a discarded
+vertex retain the zero of the linear interpolant of the two bounds.
+The convex hull of all retained points contains $\{s\in V:g(s)\le0\}$.
+\end{lemma}
+\begin{proof}
+If all $f_i>0$, concavity suffices. Otherwise separate a point
+outside the retained hull strictly from that hull by a line.
+Intersect $V$ with the closed half-plane on the point's side.
+Each original vertex in this intersection has positive bound.
+Each new vertex is on an edge: either both endpoint bounds are
+positive, or it lies strictly on the positive side of the retained
+interpolant zero along that edge. Thus $g$ is positive at all
+vertices of the intersection, hence throughout it. The same
+argument on an interval covers segments, and a singleton is immediate.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.94\linewidth]{figures/trimming.pdf}
+\caption{\small Left: trimming a polygon. Signs are the signs of
+the vertex bounds. The open circles are interpolant zeros.
+Right: outward rounding on an edge from $a=(0,0)$ to $b=(7,4)$.
+The zero has abscissa $3.25$; together with $a$, two points at
+abscissa 4 enclose it.}
+\label{fig:trim}
+\end{figure}
+
+For a pair of polygons apply Lemma~\ref{lem:trim} to
+$g(s)=f(s,t)$ for any fixed feasible $t$ in the second polygon.
+The minima in Lemma~\ref{lem:correction} give bounds independent of
+$t$. Apply the same rule in the reverse direction, with the roles
+of the correction terms exchanged. Both sets of bounds can use the
+polygons before either contraction.
+
+For a single point $s$ use the two affine scores
+\begin{equation}\label{eq:one}
+ s_1-d,\qquad 2z\cc s-|z|^2-R^2 ,
+\end{equation}
+which must be nonpositive for every $s\in\Omega$ and any chosen
+$z$. For the second score one may take a vertex of greatest norm.
+We also track possible carriers for the three marks in
+\eqref{eq:marks}. For the wall, the box must reach $d$ in the
+first coordinate. For an arc, the box must meet each specified
+coordinate half-plane, and the maximum vertex norm must reach $R$.
+The latter test is valid by convexity of squared norm. These tests
+may overestimate the lists of carriers. An empty list makes the
+state impossible.
+
+If a single polygon can carry a mark, impose the corresponding
+additional constraint on it. For the wall use $d-s_1\le0$. For
+either arc, if the polygon's box is
+$\prod_{j=1}^2[l_j,u_j]$, use
+\begin{equation}\label{eq:ring}
+ R^2-\sum_{j=1}^2\big((l_j+u_j)s_j-l_ju_j\big)\le0 .
+\end{equation}
+Indeed each summand majorizes $s_j^2$ on its interval. All these
+single-point scores are affine, so Lemma~\ref{lem:trim} applies.
+Contractions can be iterated, omitted or stopped at any time.
+
+\subsection{Integer linear exclusions}
+
+On the product of the current bounding rectangles write each
+coordinate as $l_j+(u_j-l_j)x_j$ with $0\le x_j\le1$, including
+zero-width intervals. A score uses $q=2$ or $4$ coordinates.
+For a pair use \eqref{eq:interpolation} on the two rectangles,
+with bilinear weights on each; for a single point use affine
+interpolation. At each $\nu\in\{0,1\}^q$ let $F_\nu$ be a lower
+bound on the corresponding corrected corner value, in common
+positive units. For arbitrary slopes $a$ set
+\begin{equation}\label{eq:row}
+ b=\max_\nu(a\cc\nu-F_\nu).
+\end{equation}
+Every feasible point satisfies $a\cc x\le b$. In fact the weighted
+average of $a\cc\nu-b$ is $a\cc x-b$ and is bounded above by
+the interpolant of $F_\nu$, hence by the nonpositive score.
+This uses concavity only with the other \emph{actual} point in
+the disk, not with both rectangles contained in the disk.
+
+Extend each row with zeros to 42 variables and take a nonnegative
+integer combination $A\cc x\le B$. Reject the state if
+\begin{equation}\label{eq:dual}
+ \sum_{j=1}^{42}\min(0,A_j)>B .
+\end{equation}
+The left side is the minimum on the unit cube. A floating-point
+simplex routine suggests multipliers, but neither its sign decisions
+nor its objective value certify anything. Only the strict integer
+comparison \eqref{eq:dual} is used for exclusion.
+
+\subsection{Subdivision and local leaves}
+
+If no test resolves a state, bisect one coordinate of one polygon
+at an integer grid midpoint strictly inside its range. Intersect
+with both closed half-planes, rounding out as described below,
+and process both children. At any stage we can replace a polygon
+by its bounding rectangle. The implementation does this before
+a split if more than 14 vertices are present, keeping storage
+bounded. It aborts on an unresolved node at depth 400 or when
+it cannot split. Neither event is a successful leaf.
+
+For the template with first anchor $a$ and second anchor $b$ use
+the orthonormal frame
+\[
+ e_3=a,\qquad e_1=(b-\cs a)/\sqrt{1-\cs^2},\qquad e_2=\pm a\times e_1 .
+\]
+The target for $x_i$ is
+$(x_i\cc e_1,x_i\cc e_2)/(1-x_i\cc e_3)$, rounded to the nearest
+grid point in each coordinate. This moves a target by less than
+$1/M_0$. A local leaf is accepted only after assigning every target
+of one template to a distinct polygon whose entire box lies
+within $3600/M_0$ of that rounded target. Checking the four corners
+suffices. An unmatched polygon, when present, is unrestricted.
+The initial cell numbers can suggest a matching but are never
+evidence of proximity. This test implies precisely the distance
+bound in Calculation~\ref{calc:cover}, without requiring that a
+local leaf actually contain a feasible tuple.
+
+\subsection{Exact rounding rules}
+
+The geometric input consists of the mesh, the template coordinates,
+and five integers
+\begin{equation}\label{eq:fixed}
+ K,\quad R_2=\lfloor M_0^2 R^2\rfloor,\quad
+ D_w=\lfloor Sd\rfloor,\quad
+ U=\lfloor M_0 R/2\rfloor,\quad V=\lfloor17M_0 R/20\rfloor .
+\end{equation}
+The five floors use $c_+$; the templates use $\cs$.
+All floors and nearest-integer choices are verified by strict
+enclosures in \texttt{rational.py}.
+For the carrier tests we relax $d,R^2,-R/2,-17R/20$
+respectively to $\lfloor M_0d\rfloor/M_0$, $R_2/M_0^2$, $-(U+1)/M_0$ and $-(V+1)/M_0$.
+In \eqref{eq:one} replace $d,R^2$ by their upper grid bounds
+$(D_w+1)/S,(R_2+1)/M_0^2$. Use the lower bounds $D_w/S,R_2/M_0^2$
+in the two reverse constraints.
+
+Write $Q=M_0^2$; all scores are in units $1/Q$. At integer grid
+vertices $v,w$ put $\ell_v=Q+|v|^2$ and $h_v=\lfloor K\ell_v/S\rfloor$.
+A lower bound for the corrected pair score of
+\eqref{eq:interpolation} in these units is
+\begin{equation}\label{eq:round}
+ \left\lfloor\frac{h_v\ell_w}{Q}\right\rfloor-|v-w|^2
+ -\left\lceil\frac{(h_v+1-Q)_+\,\delta_{\rm int}(W)}{4Q}\right\rceil ,
+\end{equation}
+where $\delta_{\rm int}$ uses grid coordinates. In the reverse
+direction the first term can be kept, but the penalty uses
+$h_w$ and $\delta_{\rm int}(V)$. For \eqref{eq:row} take the
+integer corner bounds divided by $2^{12}$ and rounded down; take
+each slope to be the difference of the two opposite face means,
+truncated toward zero. The weights in \eqref{eq:dual} are in
+$[0,2^{40}]$.
+
+For a crossing in Lemma~\ref{lem:trim}, start at a good endpoint
+$a$ with bound $p\le0$ and move toward a bad endpoint $b$ with
+bound $q>0$. In a coordinate of span $w>0$, move an integer number
+of steps
+\[
+ \left\lceil\frac{-wp}{q-p}\right\rceil
+   =w-\left\lfloor\frac{wq}{q-p}\right\rfloor
+\]
+toward $b$. At this position on the edge take both the floor and
+ceiling of the other coordinate. Together with $a$ these two grid
+points enclose the exact crossing in their convex hull. Take the
+convex hull of all proposed points and retained vertices. If it
+would exceed 18 vertices in an ordinary trim, keep the old polygon.
+A split uses its own axis for rounding, so the half-plane cutoff
+is exact in that coordinate. The replay checker also tests directly
+that the new polygon contains every required rational crossing and
+retained vertex.
+
+\paragraph{Ranges.}
+Each coordinate has magnitude at most $2.52M_0$ initially and
+never increases beyond this bound. Rounding an edge intersection
+stays inside the old integer box. In unscaled units,
+$L_s\le13.7008$, squared distances are at most $50.8032$ and
+$\bar k<1/7$. The penalty is below $12.17$ including rounding.
+Consequently the absolute scores are below $64Q$, also for the
+affine forms by direct substitution. Score differences are strictly
+below $128Q=2^{63}$ in magnitude. The same 64-bit range covers
+orientations, squared distances and coordinate products. Products
+in \eqref{eq:round}, interpolation of crossings and the direct
+containment tests use signed 128-bit integers. For example, the sum
+of two products of a score and an orientation has magnitude below
+$2(64Q)(51Q)<2^{125}$. After the 12-bit shift, magnitudes of
+slopes and intercepts are below $2^{54}$. At most 43 rows of
+weight at most $2^{40}$ are used per certificate, so all sums in
+\eqref{eq:dual} also fit in 128 bits.
+
+\subsection{Exhaustion and replay}\label{sec:replay}
+
+\begin{proof}[Verification of Calculation~\ref{calc:cover}]
+The search starts with all increasing lists of 21 indices from
+the 28 polygons. Each root receives its zero-based lexicographic
+rank; work may be divided by residue of the rank. In a proof tree
+a node first applies the contraction rules. It then records one
+of four outcomes:
+\begin{enumerate}
+\item a contradiction by an empty carrier list or a trim with
+all bounds strictly positive;
+\item an integer linear exclusion, with row indices and weights;
+\item a local leaf passing the template test;
+\item a coordinate split, followed by both subtrees.
+\end{enumerate}
+The order and stopping schedule of propagation are specified
+in the proof supplement. They affect efficiency, not validity.
+At a split the two children cover the parent after contraction.
+Induction up each finite tree proves localization for every
+feasible tuple assigned to its root.
+
+The tree producer is \texttt{cover\_search.cpp}. The separate
+verifier \texttt{replay.rs} reconstructs every root by binomial
+unranking and checks both children of each split. It recomputes
+propagation from integer data, constructs hulls by gift wrapping
+rather than monotone chains, checks the initial half-planes,
+strict consecutive turns and retained sets, rebuilds the weighted inequalities, and looks for
+injective matches by distance alone. It uses no floating point
+or optimization code. The verifier must reach the end of every
+tree and the exact end of each stream. Omitting or repeating a
+root is detected by checking the next required rank.
+
+For the supplied input the recorded run and its separate replay
+gave the following counts, in exact agreement in each of 503
+residue classes:
+\[
+\begin{array}{lr@{\qquad}lr}
+\toprule
+ \text{Initial placements}&1\,184\,040 & \text{Splits}&224\,575\,219\\
+ \text{Propagation leaves}&197\,942\,820 & \text{Dual leaves}&27\,810\,858\\
+ \text{Template leaves}&5\,581 & \text{All instructions}&450\,334\,478\\
+\bottomrule
+\end{array}
+\]
+Here a propagation leaf is an immediate contradiction. The total
+is the number of roots plus twice the number of splits. The
+$5\,581$ template leaves occur at only $126$ distinct roots;
+the test certifies proximity, not the existence of a feasible tuple
+in any particular terminal box.
+
+The streams occupy $8\,102\,296\,672$ bytes. On a Core i7-14700HX
+the generation took about 2.6 hours of active time, excluding
+a pause. The separate integer replay with seven workers took
+about 4.3 hours over three sessions (41, 327 and 135 completed
+streams). The counts and timing describe this
+particular run, not parameters needed for the proof.
+\end{proof}
+
+\section{Verification and data}\label{sec:reproduce}
+
+The isolated zero of \eqref{eq:system} specifies the optimum.
+Verification needs no minimal polynomial, external coordinates or
+floating-point optimizer. Run these commands from the supplement
+root with Python assertions enabled.
+\begin{enumerate}
+\item \texttt{python -B check.py -{}-packing -{}-quick} verifies the
+contraction, stress bound, chamber, geometry of the mesh, all
+92 target lists and the angular decimals. It uses only the Python
+standard library and the supplied inputs \texttt{seed.csv} and
+\texttt{cover.txt}.
+\item \texttt{python -B check.py -{}-smoke} tests the verifier
+on two valid trees and ten false or malformed variants.
+At rank 77301, \texttt{python -B run/follow.py} traces a certified
+packing through 198 splits; \texttt{python -B check.py -{}-rank 77301}
+checks every branch of that tree. These are examples only.
+\item \texttt{python -B check.py -{}-packing -{}-jobs 8} generates
+and checks the full proof after certifying the geometric inputs.
+It requires a C++20 compiler with signed 128-bit integers and
+a Rust compiler. Each worker generates and replays one stream
+at a time; no permanent storage of the trees is needed. Floating-point
+choices may change the tree. Every root must pass the integer
+tests; the counts need not be identical.
+\item To verify stored trees instead, use
+\texttt{python -B check.py -{}-packing -{}-read trees -{}-jobs 8}.
+Here \texttt{trees} is the directory containing the 503 files.
+This step uses no C++ compiler. The Rust program must be compiled
+with integer overflow checks enabled, as in the supplied driver.
+The format, including the exact order of propagation, is in
+\texttt{TREE\_FORMAT.md}. The per-stream logs are not proof inputs.
+\end{enumerate}
+
+The Lean~4 supplement proves existence of the packing and the
+indicated components without subdivision. Its global theorem
+\texttt{Chamber.solution} requires just a finite integer derivation
+for each rank. By \texttt{Tree.replay\_forest}, complete traces on
+a stack of pending integer states suffice. Implementation, file
+reading and execution remain outside the kernel. The supplement
+relates the verifier to these formal rules.
+
+\begin{thebibliography}{99}\small\setlength{\parskip}{0pt}\setlength{\itemsep}{3pt}
+
+\bibitem{Atlas}
+W. Kusner, \emph{Atlas: Tammes and critical configurations},
+\href{https://wkusner.github.io/atlas/tammes/best-n23/}{entry for $N=23$},
+accessed 12 December 2026.
+
+\bibitem{Bounds}
+Leaps in Bounds, \emph{Tammes problem $T(23)$},
+\href{https://leapsinbounds.org/constants/tammes-23/}{bounds and references},
+entry of 4 December 2026, accessed 15 December 2026.
+
+\bibitem{CJKT}
+H. Cohn, Y. Jiao, A. Kumar and S. Torquato, Rigidity of spherical
+codes, \emph{Geom. Topol.} \textbf{15} (2011), 2235--2273.
+\doi{10.2140/gt.2011.15.2235}.
+
+\bibitem{Cohn}
+H. Cohn, \emph{Table of spherical codes}, DSpace@MIT,
+\href{https://hdl.handle.net/1721.1/153543}{hdl:1721.1/153543}.
+\href{https://spherical-codes.org/code/3/23}{Entry $(3,23)$} and
+\href{https://spherical-codes.org/coordinates/3/23}{coordinate file},
+accessed 12 December 2026.
+
+\bibitem{Fifteen}
+mt0-svg, \emph{The Tammes problem for fifteen points}, preprint, 2026.
+\doi{10.5281/zenodo.23450670}.
+\href{https://github.com/mt0-svg/tammes-15}{Proof and programs}.
+
+\bibitem{Hars}
+L. H\'ars, \emph{Numerical solutions of the Tammes problem for up to
+60 points}, \href{https://www.hars.us/Papers/Numerical_Tammes.pdf}{draft 07},
+6 November 2020.
+
+\bibitem{MT}
+O. R. Musin and A. S. Tarasov, The Tammes problem for $N=14$,
+\emph{Experiment. Math.} \textbf{24} (2015), 460--468.
+\doi{10.1080/10586458.2015.1022842}.
+
+\bibitem{MTQ}
+O. R. Musin and A. S. Tarasov, Extremal problems of circle packings
+on a sphere and irreducible contact graphs,
+\emph{Proc. Steklov Inst. Math.} \textbf{288} (2015), 117--131.
+\doi{10.1134/S0081543815010095}.
+\href{https://arxiv.org/abs/1410.0744}{arXiv:1410.0744} (Russian).
+
+\bibitem{Markot}
+M. C. Mark\'ot, Interval methods for packing problems on the sphere,
+in \emph{SCAN-2020, Volume of Abstract Papers}, University of
+Szeged, 2021, p.~48.
+\href{https://www.inf.u-szeged.hu/scan2020/sites/default/files/scan2020_proceedings.pdf}{Proceedings}.
+
+\bibitem{Robinson}
+R. M. Robinson, Arrangement of 24 points on a sphere,
+\emph{Math. Ann.} \textbf{144} (1961), 17--48.
+\doi{10.1007/BF01396539}.
+
+\bibitem{Sixteen}
+K. K\k{e}pi\'nski, \emph{The Tammes problem for sixteen points:
+a computer-assisted proof candidate}, preprint, 2026.
+\doi{10.5281/zenodo.23312436}.
+
+\bibitem{TG}
+T. Tarnai and Zs. G\'asp\'ar, Arrangement of 23 points on a sphere
+(on a conjecture of R. M. Robinson), \emph{Proc. R. Soc. London Ser. A}
+\textbf{433} (1991), 257--267. \doi{10.1098/rspa.1991.0046}.
+\end{thebibliography}
+\end{document}

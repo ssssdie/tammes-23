@@ -1,0 +1,43 @@
+Retaining 41 complete rows; verifying 462 missing streams. First: [41, 42, 43, 44, 45, 46, 47, 48]
+Exact contraction: eta = 5.0171681e-19; L = 123.69938; delta = 3.7272012e-31; kappa = 7.4219629e-13
+Exact dual bound: error <= 9.3377371e-11; every stress weight > 0.0003
+PASS: standalone 67-variable existence and strict core rigidity checks.
+Rational inverse: positive stress, sharp constant and isolation radius certified.
+Rational polar: 40 vertices; unique outer vertex (5,9,16); both chambers certified.
+Rational normal-cone bound: 9048.04355 < C_all < 9048.04356.
+Boundary: 32 minimum corrected margin: 0.00429242998321424
+Mesh: 28 single-occupancy polygons cover the truncated disk.
+Rational projection: all constants and all 92 frames agree.
+PASS: standard-library geometric inputs. Global subdivision is separate.
+  Verified 50/503 parts; 566.9 seconds since resumption
+  Verified 60/503 parts; 963.5 seconds since resumption
+  Verified 70/503 parts; 1408.7 seconds since resumption
+  Verified 80/503 parts; 1762.1 seconds since resumption
+  Verified 90/503 parts; 2014.3 seconds since resumption
+  Verified 100/503 parts; 2337.1 seconds since resumption
+  Verified 110/503 parts; 2516.9 seconds since resumption
+  Verified 120/503 parts; 2795.9 seconds since resumption
+  Verified 130/503 parts; 2983.5 seconds since resumption
+  Verified 140/503 parts; 3279.7 seconds since resumption
+  Verified 150/503 parts; 3467.4 seconds since resumption
+  Verified 160/503 parts; 3789.6 seconds since resumption
+  Verified 170/503 parts; 4103.9 seconds since resumption
+  Verified 180/503 parts; 4427.8 seconds since resumption
+  Verified 190/503 parts; 4831.8 seconds since resumption
+  Verified 200/503 parts; 5125.4 seconds since resumption
+  Verified 210/503 parts; 5462.6 seconds since resumption
+  Verified 220/503 parts; 5724.2 seconds since resumption
+  Verified 230/503 parts; 6000.2 seconds since resumption
+  Verified 240/503 parts; 6351.4 seconds since resumption
+  Verified 250/503 parts; 6653.8 seconds since resumption
+  Verified 260/503 parts; 6896.1 seconds since resumption
+  Verified 270/503 parts; 7246.6 seconds since resumption
+  Verified 280/503 parts; 7484.2 seconds since resumption
+  Verified 290/503 parts; 7808.8 seconds since resumption
+  Verified 300/503 parts; 8087.9 seconds since resumption
+  Verified 310/503 parts; 8369.1 seconds since resumption
+  Verified 320/503 parts; 8637.2 seconds since resumption
+  Verified 330/503 parts; 8961.7 seconds since resumption
+  Verified 340/503 parts; 9289.6 seconds since resumption
+  Verified 350/503 parts; 9545.2 seconds since resumption
+  Verified 360/503 parts; 9861.7 seconds since resumption
